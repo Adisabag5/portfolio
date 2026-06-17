@@ -42,6 +42,3 @@ __screenshots__/
 # System files
 .DS_Store
 Thumbs.db
-
-# Local secrets — personal contact data (use contact.config.example.ts as the template)
-/src/app/core/contact/contact.config.ts

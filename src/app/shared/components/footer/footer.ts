@@ -1,6 +1,5 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Brand } from '../brand/brand';
-import { ContactService } from '../../../core/contact/contact.service';
 
 interface FooterLink {
   readonly href: string;
@@ -16,12 +15,10 @@ interface FooterLink {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class Footer {
-  private readonly contact = inject(ContactService);
-
   protected readonly links: readonly FooterLink[] = [
     { href: '#about', label: 'About' },
     { href: '#work', label: 'Work' },
     { href: '#contact', label: 'Contact' },
-    { href: this.contact.linkedInUrl, label: 'LinkedIn', external: true },
+    { href: 'https://www.linkedin.com/in/adi-sabag', label: 'LinkedIn', external: true },
   ];
 }

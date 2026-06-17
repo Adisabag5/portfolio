@@ -1,22 +1,7 @@
 import { TestBed } from '@angular/core/testing';
 import { Footer } from './footer';
-import { CONTACT_INFO, ContactInfo } from '../../../core/contact/contact-info';
-
-const TEST_CONTACT: ContactInfo = {
-  email: 'test@example.com',
-  phoneDisplay: '050-000-0000',
-  phoneE164: '+972500000000',
-  location: 'Test City',
-  linkedInUrl: 'https://linkedin.test/in/x',
-};
 
 describe('Footer', () => {
-  beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [{ provide: CONTACT_INFO, useValue: TEST_CONTACT }],
-    });
-  });
-
   it('renders the brand, links and the copyright line', async () => {
     const fixture = TestBed.createComponent(Footer);
     await fixture.whenStable();

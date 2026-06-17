@@ -1,7 +1,6 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 import { Reveal } from '../../../shared/directives/reveal/reveal.directive';
 import { Icon, IconName } from '../../../shared/components/icon/icon';
-import { ContactService } from '../../../core/contact/contact.service';
 
 interface Detail {
   readonly icon: IconName;
@@ -23,13 +22,16 @@ interface Tool {
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class About {
-  private readonly contact = inject(ContactService);
-
   protected readonly details: readonly Detail[] = [
-    { icon: 'location', label: this.contact.location },
-    { icon: 'phone', label: this.contact.phoneDisplay, href: this.contact.telHref },
-    { icon: 'mail', label: this.contact.email, href: this.contact.mailtoHref },
-    { icon: 'linkedin', label: 'LinkedIn', href: this.contact.linkedInUrl, external: true },
+    { icon: 'location', label: 'Tel Aviv, Israel' },
+    { icon: 'phone', label: '052-702-1356', href: 'tel:+972527021356' },
+    { icon: 'mail', label: 'adisabag5@gmail.com', href: 'mailto:adisabag5@gmail.com' },
+    {
+      icon: 'linkedin',
+      label: 'LinkedIn',
+      href: 'https://www.linkedin.com/in/adi-sabag',
+      external: true,
+    },
   ];
 
   protected readonly tools: readonly Tool[] = [
