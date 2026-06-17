@@ -1,0 +1,54 @@
+<section class="about">
+  <!-- pastel pools + soft white orbs (decorative) -->
+  <div class="about-bg" aria-hidden="true"></div>
+  <div class="about-orb about-orb-1" aria-hidden="true"></div>
+  <div class="about-orb about-orb-2" aria-hidden="true"></div>
+
+  <div class="about-inner" appReveal>
+    <!-- LEFT: title + description + personal details -->
+    <div class="about-intro">
+      <span class="ds-eyebrow">About me</span>
+      <h2 class="about-title">I own features from<br />idea to deploy.</h2>
+      <p class="about-lead">
+        I'm a senior front-end engineer with deep Angular expertise and genuine full-stack range.
+        I design the state-management architecture, domain boundaries and RESTful APIs that keep
+        large applications fast and maintainable — and I build with AI-assisted workflows (Cursor,
+        Claude Code) to ship at senior velocity without compromising clean code or clear separation
+        of concerns.
+      </p>
+
+      <div class="about-details">
+        @for (detail of details; track detail.label) {
+          @if (detail.href) {
+            <a
+              class="detail"
+              [href]="detail.href"
+              [attr.target]="detail.external ? '_blank' : null"
+              [attr.rel]="detail.external ? 'noopener' : null"
+            >
+              <span class="detail-icon"><app-icon [name]="detail.icon" [size]="18" /></span>
+              <span class="detail-label">{{ detail.label }}</span>
+            </a>
+          } @else {
+            <div class="detail">
+              <span class="detail-icon"><app-icon [name]="detail.icon" [size]="18" /></span>
+              <span class="detail-label">{{ detail.label }}</span>
+            </div>
+          }
+        }
+      </div>
+    </div>
+
+    <!-- RIGHT: frosted Toolbox card — borderless floating logos -->
+    <div class="toolbox">
+      <span class="ds-eyebrow">Toolbox</span>
+      <div class="toolbox-grid">
+        @for (tool of tools; track tool.name) {
+          <span class="toolbox-item" [title]="tool.name">
+            <img class="toolbox-logo" [src]="tool.src" [alt]="tool.name" width="38" height="38" />
+          </span>
+        }
+      </div>
+    </div>
+  </div>
+</section>

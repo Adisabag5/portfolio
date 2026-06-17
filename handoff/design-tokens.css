@@ -1,0 +1,103 @@
+/* ============================================================
+   Adi Sabag — Design System
+   Foundations: color + typography tokens
+   Aesthetic: soft pastel, lavender + pink/coral/peach gradient,
+   friendly geometric sans, generous whitespace, diffuse shadows.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+:root{
+  /* ---------- BACKGROUNDS / SURFACES ---------- */
+  --bg:#FCFBFE;          /* page — near-white, faint cool */
+  --bg-2:#F5F3FB;        /* alternating sections — pale lavender */
+  --surface:#FFFFFF;     /* cards, inputs-on-hover */
+
+  /* ---------- INK (text) ---------- */
+  --ink:#16181D;         /* headings / primary */
+  --ink-2:#585A66;       /* body / secondary */
+  --ink-3:#9B9CA8;       /* meta / placeholder / faint */
+
+  /* ---------- LAVENDER (brand mark, secondary accent) ---------- */
+  --lav:#B7A6EB;
+  --lav-deep:#8E79DD;
+  --lav-soft:#EEEAFB;
+
+  /* ---------- CORAL (primary accent: links, active, emphasis) ---------- */
+  --coral:#F2917E;
+  --accent:#EE8A78;
+  --accent-deep:#E0735C;
+  --accent-soft:#FCE9E6;
+
+  /* ---------- GREEN (success / "open to work" / checks) ---------- */
+  --green:#1FA77A;
+  --green-soft:#E4F4EE;
+
+  /* ---------- GRADIENTS ---------- */
+  --grad:linear-gradient(100deg,#F7A8C4 0%,#F1907D 52%,#F8B277 100%);  /* @kind color */ /* primary CTA + emphasis text */
+  --grad-lav:linear-gradient(140deg,#C6B5F2 0%,#9A84E2 100%);          /* @kind color */ /* brand mark */
+
+  /* ---------- BORDERS ---------- */
+  --border:rgba(20,22,30,.08);
+  --border-strong:rgba(20,22,30,.13);
+
+  /* ---------- RADII ---------- */
+  --radius:18px;         /* cards, media */
+  --radius-sm:12px;      /* inputs, small surfaces */
+  --radius-pill:999px;   /* buttons, chips, nav */
+
+  /* ---------- SHADOWS (soft, slightly violet-tinted) ---------- */
+  --shadow-sm:0 1px 2px rgba(90,70,140,.06);
+  --shadow-md:0 2px 6px rgba(90,70,140,.05), 0 18px 40px -20px rgba(110,90,160,.30);
+  --shadow-glow:0 10px 26px -10px rgba(238,138,120,.55);   /* under gradient CTAs */
+
+  /* ---------- SPACING SCALE ---------- */
+  --space-1:6px;  --space-2:10px; --space-3:14px; --space-4:20px;
+  --space-5:28px; --space-6:40px; --space-7:54px; --space-8:80px;
+
+  /* ---------- TYPE FAMILY ---------- */
+  --sans:'Plus Jakarta Sans',ui-sans-serif,system-ui,sans-serif;  /* @kind font */
+  --mono:ui-monospace,'SF Mono',Menlo,monospace;  /* @kind font */
+}
+
+/* ============================================================
+   SEMANTIC TYPE — apply these classes or copy the rules
+   ============================================================ */
+
+.ds-h1{          /* hero display */
+  font-family:var(--sans);font-weight:800;
+  font-size:clamp(40px,7vw,78px);line-height:1.02;letter-spacing:-.035em;color:var(--ink);
+}
+.ds-h2{          /* section display */
+  font-family:var(--sans);font-weight:700;
+  font-size:40px;line-height:1.08;letter-spacing:-.02em;color:var(--ink);
+}
+.ds-h3{          /* card / item title */
+  font-family:var(--sans);font-weight:700;
+  font-size:20px;line-height:1.25;letter-spacing:-.01em;color:var(--ink);
+}
+.ds-lead{        /* intro paragraph */
+  font-family:var(--sans);font-weight:400;
+  font-size:18px;line-height:1.6;color:var(--ink-2);
+}
+.ds-body{        /* default body */
+  font-family:var(--sans);font-weight:400;
+  font-size:14.5px;line-height:1.6;color:var(--ink-2);
+}
+.ds-eyebrow{     /* gradient kicker above headings */
+  font-family:var(--sans);font-weight:700;
+  font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.ds-label{       /* form labels, micro caps */
+  font-family:var(--sans);font-weight:700;
+  font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-3);
+}
+.ds-mono{        /* placeholder / spec text */
+  font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;color:var(--ink-3);
+}
+
+/* emphasis: gradient text run inside a heading */
+.ds-grad-text{
+  background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;
+}

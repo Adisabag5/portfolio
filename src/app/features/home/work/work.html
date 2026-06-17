@@ -1,0 +1,36 @@
+<section class="work">
+  <div class="work-bg" aria-hidden="true"></div>
+  <div class="work-orb" aria-hidden="true"></div>
+  <img class="work-figure" src="work-figure.png" alt="" aria-hidden="true" />
+
+  <div class="work-inner" appReveal>
+    <header class="work-head">
+      <span class="ds-eyebrow">Experience</span>
+      <h2 class="work-title">Where I've shipped.</h2>
+    </header>
+
+    <div class="timeline">
+      @for (role of roles; track role.company) {
+        <article class="role" [class.is-current]="role.current">
+          <div class="role-period">
+            @if (role.current) {
+              <span class="role-dot" aria-hidden="true"></span>
+            }
+            {{ role.period }}
+          </div>
+
+          <div class="role-body">
+            <h3 class="role-title">{{ role.title }}</h3>
+            <div class="role-company">{{ role.company }}</div>
+            <p class="role-summary">{{ role.summary }}</p>
+            <div class="role-tags">
+              @for (tag of role.tags; track tag) {
+                <span class="tag">{{ tag }}</span>
+              }
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

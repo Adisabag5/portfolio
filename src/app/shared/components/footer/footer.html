@@ -1,0 +1,20 @@
+<footer class="footer">
+  <div class="footer-top">
+    <app-brand />
+
+    <nav class="footer-links">
+      @for (link of links; track link.label) {
+        @if (link.external) {
+          <a [href]="link.href" target="_blank" rel="noopener">{{ link.label }}</a>
+        } @else {
+          <a [href]="link.href">{{ link.label }}</a>
+        }
+      }
+    </nav>
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 Adi Sabag — Full-Stack Developer, Tel Aviv.</span>
+    <span>Built with care.</span>
+  </div>
+</footer>

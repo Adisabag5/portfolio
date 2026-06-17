@@ -1,0 +1,216 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+/* pastel light pools, fading into the next section at the bottom */
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    linear-gradient(to bottom, transparent 74%, var(--bg-2) 100%),
+    radial-gradient(60% 50% at 50% -8%, var(--pool-lav) 0%, transparent 62%),
+    radial-gradient(46% 42% at 88% 22%, var(--pool-pink) 0%, transparent 60%),
+    radial-gradient(46% 42% at 10% 34%, var(--pool-blue) 0%, transparent 60%),
+    var(--bg);
+}
+
+.hero-blob {
+  position: absolute;
+  z-index: 0;
+  border-radius: 50%;
+  filter: blur(8px);
+}
+
+.hero-blob-peach {
+  top: 6%;
+  right: 6%;
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, var(--blob-peach) 0%, transparent 70%);
+  animation: blobdrift 22s ease-in-out infinite;
+}
+
+.hero-blob-lav {
+  bottom: -4%;
+  left: 2%;
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, var(--blob-lav) 0%, transparent 70%);
+  animation: blobdrift 26s ease-in-out infinite reverse;
+}
+
+.hero-inner {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  min-height: 100vh;
+  padding: 104px var(--space-6) var(--space-8);
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: var(--space-6);
+  align-items: center;
+}
+
+/* ---------- LEFT ---------- */
+.hero-title {
+  font-weight: 800;
+  font-size: clamp(38px, 4.6vw, 60px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  color: var(--ink);
+}
+
+.hero-lead {
+  margin-top: 22px;
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--ink-3);
+  max-width: 440px;
+}
+
+.hero-cta {
+  display: flex;
+  gap: 12px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+/* ---------- RIGHT ---------- */
+.hero-media {
+  position: relative;
+  min-height: 480px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 560px;
+  height: 560px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--glow-peach) 0%, var(--glow-pink) 55%, transparent 75%);
+}
+
+/* feathered round photo that dissolves into the glow — no hard ring */
+.hero-avatar {
+  position: relative;
+  z-index: 2;
+  width: 520px;
+  height: 520px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: none;
+  -webkit-mask-image: radial-gradient(
+    circle closest-side at 50% 50%,
+    #000 46%,
+    rgba(0, 0, 0, 0.5) 68%,
+    rgba(0, 0, 0, 0.14) 86%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    circle closest-side at 50% 50%,
+    #000 46%,
+    rgba(0, 0, 0, 0.5) 68%,
+    rgba(0, 0, 0, 0.14) 86%,
+    transparent 100%
+  );
+}
+
+/* ---------- floating tech tiles ---------- */
+.tile {
+  position: absolute;
+  z-index: 3;
+  width: 46px;
+  height: 46px;
+  border-radius: 11px;
+  box-shadow: var(--shadow-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.tile-angular {
+  top: 6%;
+  left: 5%;
+  --rot: -9deg;
+  border-radius: 13px;
+  background: var(--surface);
+  animation: floaty 5.6s ease-in-out infinite;
+}
+
+.tile-ts {
+  top: 3%;
+  right: 9%;
+  --rot: 8deg;
+  background: #3178c6; /* brand: TypeScript blue */
+  color: var(--on-accent);
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  animation: floaty 6.4s ease-in-out infinite 0.6s;
+}
+
+.tile-js {
+  bottom: 9%;
+  left: 3%;
+  --rot: -7deg;
+  background: #f7df1e; /* brand: JavaScript yellow */
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  animation: floaty 6.9s ease-in-out infinite 1.3s;
+}
+
+.tile-node {
+  bottom: 7%;
+  right: 11%;
+  --rot: 9deg;
+  border-radius: 13px;
+  background: var(--surface);
+  animation: floaty 6.1s ease-in-out infinite 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-blob,
+  .tile {
+    animation: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+    text-align: center;
+    padding: 96px var(--space-4) var(--space-7);
+  }
+
+  .hero-lead {
+    margin-inline: auto;
+  }
+
+  .hero-cta {
+    justify-content: center;
+  }
+
+  /* keep the avatar + floating tiles fully inside the viewport and centered */
+  .hero-media {
+    order: -1;
+    min-height: 300px;
+    max-width: 320px;
+    margin-inline: auto;
+  }
+
+  .hero-glow,
+  .hero-avatar {
+    width: 240px;
+    height: 240px;
+  }
+}
