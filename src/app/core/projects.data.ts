@@ -1,20 +1,5 @@
 import { Project } from './project.model';
 
-/**
- * ============================================================================
- * PROJECT CONTENT — the file to edit.
- *
- * `portfolio` below is real and written up properly; treat it as the worked
- * example of how much depth a detail page expects.
- *
- * The three entries after it are PLACEHOLDERS. They exist to exercise the
- * layout (missing cover, missing live link, long name, long stack) and are
- * meant to be replaced wholesale with real work — nothing else in the app
- * needs to change when they are.
- *
- * Order here is the order shown on /projects.
- * ============================================================================
- */
 export const PROJECTS: readonly Project[] = [
   {
     slug: 'portfolio',
@@ -67,8 +52,6 @@ export const PROJECTS: readonly Project[] = [
       },
     ],
   },
-
-  /* ----------------------- PLACEHOLDERS — replace ------------------------ */
 
   {
     slug: 'realtime-delivery-tracking',

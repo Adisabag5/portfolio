@@ -11,8 +11,7 @@
   z-index: 0;
   background:
     radial-gradient(56% 46% at 86% 6%, var(--pool-lav-2) 0%, transparent 60%),
-    radial-gradient(50% 46% at 6% 16%, var(--pool-pink-2) 0%, transparent 58%),
-    var(--bg-2);
+    radial-gradient(50% 46% at 6% 16%, var(--pool-pink-2) 0%, transparent 58%), var(--bg-2);
 }
 
 .about-orb {
@@ -49,7 +48,6 @@
   align-items: center;
 }
 
-/* ---------- LEFT ---------- */
 .about-title {
   margin-top: 20px;
   font-weight: 800;
@@ -107,7 +105,6 @@ a.detail:hover .detail-label {
   color: var(--lav-deep);
 }
 
-/* ---------- RIGHT: toolbox ---------- */
 .toolbox {
   background: var(--glass-card-bg);
   backdrop-filter: blur(16px);
@@ -158,7 +155,6 @@ a.detail:hover .detail-label {
     gap: var(--space-6);
   }
 
-  /* center the intro copy on stacked layouts */
   .about-intro {
     text-align: center;
   }

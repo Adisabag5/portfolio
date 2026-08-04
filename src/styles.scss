@@ -1,7 +1,4 @@
-/* Global styles — tokens, base reset, semantic type ramp,
-   shared utilities and keyframes. Everything references tokens. */
-
-@use "styles/tokens";
+@use 'styles/tokens';
 
 *,
 *::before,
@@ -23,10 +20,6 @@ body {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
-
-/* ============================================================
-   SEMANTIC TYPE — from the design system
-   ============================================================ */
 
 .ds-h1 {
   font-family: var(--sans);
@@ -93,7 +86,6 @@ body {
   color: var(--ink-3);
 }
 
-/* gradient text run inside a heading */
 .ds-grad-text {
   background: var(--grad);
   /* stylelint-disable-next-line property-no-vendor-prefix -- Safari needs the prefix to clip a gradient to text */
@@ -102,11 +94,6 @@ body {
   color: transparent;
 }
 
-/* ============================================================
-   SHARED UTILITIES
-   ============================================================ */
-
-/* the one gradient pill button (Download CV, View Work) */
 .btn-grad {
   display: inline-flex;
   align-items: center;
@@ -122,25 +109,25 @@ body {
   cursor: pointer;
   box-shadow: var(--shadow-glow);
   text-decoration: none;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
 
   &:hover {
     transform: translateY(-2px);
   }
 }
 
-/* Reserves layout for a block that has not lazily rendered yet. Deliberately
-   less than a full viewport: it only has to hold space and give the viewport
-   trigger something to observe, and a screen-tall blank reads as a broken page. */
 .section-skeleton {
   min-height: 60vh;
 }
 
-/* scroll-reveal: each section fades up as it enters the viewport */
 [appReveal] {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.85s ease, transform 0.85s ease;
+  transition:
+    opacity 0.85s ease,
+    transform 0.85s ease;
 }
 
 [appReveal].is-visible {
@@ -155,10 +142,6 @@ body {
     transition: none;
   }
 }
-
-/* ============================================================
-   KEYFRAMES — gentle, continuous motion
-   ============================================================ */
 
 @keyframes floaty {
   0%,

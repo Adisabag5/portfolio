@@ -1,7 +1,5 @@
 <app-hero />
 
-<!-- Below-the-fold blocks each get their own viewport trigger on top of the
-     route-level lazy load, so scrolling pulls them in one at a time. -->
 @defer (on viewport) {
   <app-about />
 } @placeholder {

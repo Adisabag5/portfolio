@@ -1,59 +1,71 @@
-# AngularStarterTemplate
+# Adi Sabag — Portfolio
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.14.
+Personal site for a full-stack developer in Tel Aviv. Built as an engineering exercise rather than a template drop: Angular 21, fully standalone and zoneless, every page code-split behind its own route and prerendered to static HTML at build time.
 
-## Development server
+**Stack** — Angular 21 · TypeScript (strict) · SCSS · Vitest · Angular SSR
 
-To start a local development server, run:
+---
 
-```bash
-ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Run it
 
 ```bash
-ng generate component component-name
+npm install
+npm start
 ```
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+| | |
+|---|---|
+| `npm start` | dev server on `:4200` |
+| `npm run build` | production build + prerender |
+| `npm test` | Vitest |
+| `npm run lint` | ESLint + Angular template rules |
 
-```bash
-ng generate --help
+---
+
+## Structure
+
+The tree is exactly two levels deep. No folder under `core`, `features` or `shared` contains another folder.
+
+```
+src/app/
+  core/        services, data, models — no components
+  features/    one folder per routed page
+  shared/      one folder per reusable component or directive
 ```
 
-## Building
+A folder's name matches the file and the class inside it: `features/projects/projects.ts` exports `Projects` with selector `app-projects`.
 
-To build the project run:
+Pages hold no sub-components. The hero belongs to the home page conceptually, but it lives in `shared/hero/` — nesting it under `home/` would put the depth of the tree at the mercy of page composition.
 
-```bash
-ng build
-```
+## Routes
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+| Route | Page |
+|---|---|
+| `/` | Hero, about, selected work |
+| `/work` | Experience timeline |
+| `/projects` | Project index |
+| `/projects/:slug` | Project case study |
+| `/contact` | Contact |
+| `*` | Not found |
 
-## Running unit tests
+---
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+## Architecture decisions
 
-```bash
-ng test
-```
+**Zoneless.** Bootstrapped with `provideZonelessChangeDetection()`. Dropping zone.js removes ~35KB of runtime, but the real gain is architectural — with no change-detection net underneath, every piece of state has to be explicit about how it updates. Scroll position and reveal-on-scroll are signals; templates bind to them directly. No `setTimeout` nudges, no manual `markForCheck`.
 
-## Running end-to-end tests
+**The route is the unit of code-splitting.** Every page is lazily loaded via `loadComponent`; nothing ships until it is navigated to. `@defer (on viewport)` is reserved for blocks *below the fold within* a page — the about and selected-work sections on the home page, a case study's deep-dive. Once a route's chunk has loaded, deferring its only section buys nothing.
 
-For end-to-end (e2e) testing, run:
+**Prerendered, then hydrated.** All eight routes render to static HTML at build time, including one per project via `getPrerenderParams`. Hydration uses event replay, so interactions that land before it finishes aren't dropped. First paint is static markup with no data fetch in front of it.
 
-```bash
-ng e2e
-```
+**Content is typed, not authored in markup.** Project case studies are structured data — `{ heading, body: string[] }` — not markdown or HTML strings. No parser dependency, no sanitizer, and every case study keeps the same visual rhythm regardless of who wrote the copy. Adding a project means editing `core/projects.data.ts` and nothing else.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+**One source of truth for design.** Every colour, radius, shadow and spacing step is a CSS custom property defined once in `src/styles/_tokens.scss`. Component stylesheets reference `var(--token)` or they don't ship. On a site this size that discipline sounds bureaucratic; it's what makes a retheme one file instead of a search across thirty stylesheets.
 
-## Additional Resources
+**Enforced, not documented.** ESLint (with the Angular template rules), stylelint and Prettier run on every commit through husky and lint-staged. A commit that fails is rejected.
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+---
+
+## Notes
+
+Vendor-prefixed properties (`-webkit-mask-image`, `-webkit-backdrop-filter`, `-webkit-background-clip`) carry targeted `stylelint-disable-next-line` comments. Safari still needs them; `stylelint --fix` will strip them otherwise, and the breakage is silent. Leave the comments in place.

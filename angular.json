@@ -7,7 +7,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "angular-starter-template": {
+    "portfolio-site": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -68,10 +68,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "angular-starter-template:build:production"
+              "buildTarget": "portfolio-site:build:production"
             },
             "development": {
-              "buildTarget": "angular-starter-template:build:development"
+              "buildTarget": "portfolio-site:build:development"
             }
           },
           "defaultConfiguration": "development"

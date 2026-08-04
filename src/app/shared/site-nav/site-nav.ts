@@ -7,7 +7,7 @@ import { Icon } from '../icon/icon';
 interface NavLink {
   readonly label: string;
   readonly path: string;
-  /** `/` would match every route, so only it needs an exact comparison. */
+
   readonly exact?: boolean;
 }
 
@@ -24,7 +24,6 @@ export class SiteNav {
   protected readonly links: readonly NavLink[] = [
     { label: 'Home', path: '/', exact: true },
     { label: 'Work', path: '/work' },
-    // non-exact, so it stays lit on /projects/:slug too
     { label: 'Projects', path: '/projects' },
     { label: 'Contact', path: '/contact' },
   ];

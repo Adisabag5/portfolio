@@ -1,7 +1,12 @@
 <a class="card" [routerLink]="['/projects', project().slug]">
   <div class="card-media">
     @if (project().cover; as cover) {
-      <img class="card-cover" [src]="cover" [alt]="project().name + ' — screenshot'" loading="lazy" />
+      <img
+        class="card-cover"
+        [src]="cover"
+        [alt]="project().name + ' — screenshot'"
+        loading="lazy"
+      />
     } @else {
       <span class="card-monogram" aria-hidden="true">{{ initials() }}</span>
     }

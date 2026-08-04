@@ -11,8 +11,7 @@
   z-index: 0;
   background:
     radial-gradient(54% 44% at 12% 6%, var(--pool-lav-2) 0%, transparent 60%),
-    radial-gradient(48% 44% at 92% 18%, var(--pool-pink-2) 0%, transparent 58%),
-    var(--bg-2);
+    radial-gradient(48% 44% at 92% 18%, var(--pool-pink-2) 0%, transparent 58%), var(--bg-2);
 }
 
 .work-orb {
@@ -34,11 +33,6 @@
   margin: 0 auto;
 }
 
-/* Full-body figure blended into the background, behind the timeline.
-   Sized off the viewport rather than the section height: as a standalone page
-   the section is far taller than it was as one slice of a scrolling page, and
-   a `height: 96%` figure ballooned to 1199px and swallowed the timeline copy.
-   Width-based sizing keeps it in the gutter beside the text at any height. */
 .work-figure {
   position: absolute;
   right: 60px;
@@ -80,7 +74,6 @@
   color: var(--ink);
 }
 
-/* ---------- timeline ---------- */
 .timeline {
   display: flex;
   flex-direction: column;

@@ -4,7 +4,7 @@ import { Brand } from '../brand/brand';
 
 interface FooterLink {
   readonly label: string;
-  /** Internal links route; external ones open in a new tab. */
+
   readonly path?: string;
   readonly href?: string;
 }

@@ -16,11 +16,6 @@ export type IconName =
   | 'whatsapp'
   | 'phone-call';
 
-/**
- * Single home for inline SVGs. Feature templates render `<app-icon name="…" />`
- * instead of pasting raw <svg> markup, keeping section templates clean.
- * Stroke icons inherit `currentColor`; brand logos carry their own fills.
- */
 @Component({
   selector: 'app-icon',
   templateUrl: './icon.html',

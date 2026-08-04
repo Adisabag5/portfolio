@@ -31,10 +31,9 @@ describe('Home', () => {
     await teaserBlock.render(DeferBlockState.Complete);
     expect(fixture.nativeElement.querySelector('app-projects-teaser')).toBeTruthy();
 
-    // About sits between the hero and the projects teaser
-    const order = [...fixture.nativeElement.querySelectorAll('app-hero, app-about, app-projects-teaser')].map(
-      (e: Element) => e.tagName.toLowerCase(),
-    );
+    const order = [
+      ...fixture.nativeElement.querySelectorAll('app-hero, app-about, app-projects-teaser'),
+    ].map((e: Element) => e.tagName.toLowerCase());
     expect(order).toEqual(['app-hero', 'app-about', 'app-projects-teaser']);
   });
 });

@@ -1,8 +1,6 @@
 .projects {
   position: relative;
   overflow: hidden;
-
-  /* clears the sticky header */
   padding: 150px var(--space-6) 120px;
 }
 
@@ -12,8 +10,7 @@
   z-index: 0;
   background:
     radial-gradient(50% 40% at 8% 0%, var(--pool-lav) 0%, transparent 62%),
-    radial-gradient(46% 38% at 95% 8%, var(--glow-peach) 0%, transparent 60%),
-    var(--bg);
+    radial-gradient(46% 38% at 95% 8%, var(--glow-peach) 0%, transparent 60%), var(--bg);
 }
 
 .projects-inner {

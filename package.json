@@ -7,7 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:angular-starter-template": "node dist/angular-starter-template/server/server.mjs",
+    "serve:ssr:portfolio-site": "node dist/portfolio-site/server/server.mjs",
     "lint": "ng lint",
     "prepare": "husky"
   },

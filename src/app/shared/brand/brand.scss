@@ -23,7 +23,6 @@
   box-shadow: var(--shadow-logo);
 }
 
-/* on small screens the monogram stands in for the full wordmark */
 @media (width <= 520px) {
   .brand-name {
     display: none;

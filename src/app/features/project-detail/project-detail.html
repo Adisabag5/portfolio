@@ -2,7 +2,6 @@
   <article class="detail">
     <div class="detail-bg" aria-hidden="true"></div>
 
-    <!-- above the fold: renders eagerly so the page has something on first paint -->
     <header class="detail-head" appReveal>
       <a class="back-link" routerLink="/projects">
         <app-icon name="arrow-left" [size]="15" />
@@ -39,7 +38,6 @@
       </ul>
     </header>
 
-    <!-- everything below the fold loads as it is scrolled into view -->
     @defer (on viewport) {
       <section class="detail-block" appReveal>
         @if (project.cover; as cover) {

@@ -14,13 +14,11 @@ import { ProjectsService } from '../../core/projects.service';
 export class ProjectDetail {
   private readonly projects = inject(ProjectsService);
 
-  /** Bound straight from the `:slug` route param via `withComponentInputBinding()`. */
   readonly slug = input.required<string>();
 
   protected readonly project = computed(() => this.projects.bySlug(this.slug()));
   protected readonly next = computed(() => this.projects.nextAfter(this.slug()));
 
-  /** Stack entries paired with a local logo where one exists. */
   protected readonly stack = computed(() =>
     (this.project()?.stack ?? []).map((label) => ({
       label,

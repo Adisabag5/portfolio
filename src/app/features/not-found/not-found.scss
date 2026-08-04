@@ -13,8 +13,7 @@
   z-index: 0;
   background:
     radial-gradient(50% 40% at 12% 4%, var(--pool-lav) 0%, transparent 62%),
-    radial-gradient(44% 36% at 90% 10%, var(--glow-peach) 0%, transparent 60%),
-    var(--bg);
+    radial-gradient(44% 36% at 90% 10%, var(--glow-peach) 0%, transparent 60%), var(--bg);
 }
 
 .not-found-inner {

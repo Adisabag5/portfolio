@@ -1,40 +1,22 @@
-/* ============================================================
-   Adi Sabag — Design tokens (single source of truth)
-   Verbatim from handoff/design-tokens.css, plus an extended
-   palette for the soft light-pools, glows and the logo mark
-   the reference design uses beyond the core set.
-   ============================================================ */
-
 :root {
-  /* ---------- BACKGROUNDS / SURFACES ---------- */
-  --bg: #fcfbfe; /* page — near-white, faint cool */
-  --bg-2: #f5f3fb; /* alternating sections — pale lavender */
-  --surface: #ffffff; /* cards, inputs-on-hover */
-
-  /* ---------- INK (text) ---------- */
-  --ink: #16181d; /* headings / primary */
-  --ink-2: #585a66; /* body / secondary */
-  --ink-3: #9b9ca8; /* meta / placeholder / faint */
-  --on-accent: #ffffff; /* text/icons on gradient + logo fills */
-
-  /* ---------- LAVENDER (brand mark, secondary accent) ---------- */
+  --bg: #fcfbfe;
+  --bg-2: #f5f3fb;
+  --surface: #fff;
+  --ink: #16181d;
+  --ink-2: #585a66;
+  --ink-3: #9b9ca8;
+  --on-accent: #fff;
   --lav: #b7a6eb;
   --lav-deep: #8e79dd;
   --lav-soft: #eeeafb;
-
-  /* ---------- CORAL (primary accent: links, active, emphasis) ---------- */
   --coral: #f2917e;
   --accent: #ee8a78;
   --accent-deep: #e0735c;
   --accent-soft: #fce9e6;
-
-  /* ---------- GREEN (success / "open to work" / checks) ---------- */
   --green: #1fa77a;
   --green-soft: #e4f4ee;
-
-  /* ---------- GRADIENTS ---------- */
-  --grad: linear-gradient(100deg, #f7a8c4 0%, #f1907d 52%, #f8b277 100%); /* primary CTA + emphasis text */
-  --grad-lav: linear-gradient(140deg, #c6b5f2 0%, #9a84e2 100%); /* brand mark */
+  --grad: linear-gradient(100deg, #f7a8c4 0%, #f1907d 52%, #f8b277 100%);
+  --grad-lav: linear-gradient(140deg, #c6b5f2 0%, #9a84e2 100%);
   --grad-logo: linear-gradient(
     135deg,
     #4ec3f0 0%,
@@ -44,32 +26,22 @@
     #f56fa1 68%,
     #fb9c5b 84%,
     #f8d14e 100%
-  ); /* the vivid rainbow "AS" monogram */
-
-  /* ---------- BORDERS ---------- */
-  --border: rgba(20, 22, 30, 0.08);
-  --border-strong: rgba(20, 22, 30, 0.13);
-
-  /* ---------- RADII ---------- */
-  --radius: 18px; /* cards, media */
-  --radius-sm: 12px; /* inputs, small surfaces */
-  --radius-lg: 24px; /* large frosted cards */
-  --radius-pill: 999px; /* buttons, chips, nav */
-
-  /* ---------- FROSTED GLASS SURFACES ---------- */
-  --glass-tile-bg: rgba(255, 255, 255, 0.32);
-  --glass-tile-border: rgba(255, 255, 255, 0.55);
-  --glass-card-bg: rgba(255, 255, 255, 0.22);
-  --glass-card-border: rgba(255, 255, 255, 0.5);
-
-  /* ---------- SHADOWS (soft, slightly violet-tinted) ---------- */
-  --shadow-sm: 0 1px 2px rgba(90, 70, 140, 0.06);
-  --shadow-md: 0 2px 6px rgba(90, 70, 140, 0.05), 0 18px 40px -20px rgba(110, 90, 160, 0.3);
-  --shadow-glow: 0 10px 26px -10px rgba(238, 138, 120, 0.55); /* under gradient CTAs */
-  --shadow-logo: 0 8px 18px -8px rgba(142, 121, 221, 0.7); /* under the monogram */
-  --shadow-icon: drop-shadow(0 6px 9px rgba(60, 45, 110, 0.32)); /* logos that "pop" off glass */
-
-  /* ---------- SOFT LIGHT POOLS & GLOWS (pastel atmosphere) ---------- */
+  );
+  --border: rgb(20 22 30 / 8%);
+  --border-strong: rgb(20 22 30 / 13%);
+  --radius: 18px;
+  --radius-sm: 12px;
+  --radius-lg: 24px;
+  --radius-pill: 999px;
+  --glass-tile-bg: rgb(255 255 255 / 32%);
+  --glass-tile-border: rgb(255 255 255 / 55%);
+  --glass-card-bg: rgb(255 255 255 / 22%);
+  --glass-card-border: rgb(255 255 255 / 50%);
+  --shadow-sm: 0 1px 2px rgb(90 70 140 / 6%);
+  --shadow-md: 0 2px 6px rgb(90 70 140 / 5%), 0 18px 40px -20px rgb(110 90 160 / 30%);
+  --shadow-glow: 0 10px 26px -10px rgb(238 138 120 / 55%);
+  --shadow-logo: 0 8px 18px -8px rgb(142 121 221 / 70%);
+  --shadow-icon: drop-shadow(0 6px 9px rgb(60 45 110 / 32%));
   --pool-lav: #ede7fb;
   --pool-pink: #fce3ea;
   --pool-blue: #e7f0fb;
@@ -79,11 +51,7 @@
   --blob-lav: #e6defa;
   --glow-peach: #fde4d8;
   --glow-pink: #fbe9f0;
-
-  /* frosted nav once scrolled */
-  --nav-bg-scrolled: rgba(255, 255, 255, 0.72);
-
-  /* ---------- SPACING SCALE ---------- */
+  --nav-bg-scrolled: rgb(255 255 255 / 72%);
   --space-1: 6px;
   --space-2: 10px;
   --space-3: 14px;
@@ -92,8 +60,6 @@
   --space-6: 40px;
   --space-7: 54px;
   --space-8: 80px;
-
-  /* ---------- TYPE FAMILY ---------- */
-  --sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --mono: ui-monospace, "SF Mono", menlo, monospace;
+  --sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --mono: ui-monospace, 'SF Mono', menlo, monospace;
 }

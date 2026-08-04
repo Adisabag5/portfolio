@@ -11,8 +11,7 @@
   z-index: 0;
   background:
     radial-gradient(52% 62% at 50% 116%, var(--pool-pink) 0%, transparent 60%),
-    radial-gradient(42% 52% at 50% -16%, var(--pool-lav) 0%, transparent 60%),
-    var(--bg);
+    radial-gradient(42% 52% at 50% -16%, var(--pool-lav) 0%, transparent 60%), var(--bg);
 }
 
 .contact-inner {
@@ -63,7 +62,6 @@
   }
 }
 
-/* brand colors — icons inherit via currentColor */
 .contact-link-linkedin {
   color: #0a66c2;
 }

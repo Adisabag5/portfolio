@@ -2,7 +2,6 @@ import { ChangeDetectionStrategy, Component, computed, input } from '@angular/co
 import { RouterLink } from '@angular/router';
 import { Project } from '../../core/project.model';
 
-/** How many stack chips a card shows before collapsing the rest into "+n". */
 const VISIBLE_STACK = 4;
 
 @Component({
@@ -15,7 +14,6 @@ const VISIBLE_STACK = 4;
 export class ProjectCard {
   readonly project = input.required<Project>();
 
-  /** Fallback artwork when a project has no cover image. */
   protected readonly initials = computed(() =>
     this.project()
       .name.split(' ')

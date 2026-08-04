@@ -1,10 +1,5 @@
 import { Directive, ElementRef, afterNextRender, inject } from '@angular/core';
 
-/**
- * Fades + rises an element into view the first time it crosses into the
- * viewport. Styling lives in global `[appReveal]` rules; this just toggles
- * the `is-visible` class via IntersectionObserver (browser-only, SSR-safe).
- */
 @Directive({
   selector: '[appReveal]',
 })

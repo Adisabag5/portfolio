@@ -2,15 +2,9 @@ import { inject } from '@angular/core';
 import { ActivatedRouteSnapshot, Routes } from '@angular/router';
 import { ProjectsService } from './core/projects.service';
 
-/**
- * One route per page, each lazily loaded. Route-level code-splitting is the
- * unit here — nothing renders until it is navigated to.
- */
 export const routes: Routes = [
   {
     path: '',
-    // Without an explicit title the router leaves whatever the previous
-    // route set, so coming back from a project would keep its name.
     title: 'Adi Sabag — Full-Stack Developer',
     loadComponent: () => import('./features/home/home').then((m) => m.Home),
   },
@@ -25,7 +19,6 @@ export const routes: Routes = [
     loadComponent: () => import('./features/projects/projects').then((m) => m.Projects),
   },
   {
-    // `slug` binds straight into the component's input (withComponentInputBinding).
     path: 'projects/:slug',
     title: (route: ActivatedRouteSnapshot) => {
       const project = inject(ProjectsService).bySlug(route.paramMap.get('slug') ?? '');

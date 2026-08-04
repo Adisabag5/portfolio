@@ -10,8 +10,7 @@
   z-index: 0;
   background:
     radial-gradient(46% 40% at 92% 4%, var(--pool-lav) 0%, transparent 60%),
-    radial-gradient(40% 34% at 4% 90%, var(--glow-peach) 0%, transparent 62%),
-    var(--bg);
+    radial-gradient(40% 34% at 4% 90%, var(--glow-peach) 0%, transparent 62%), var(--bg);
 }
 
 .teaser-inner {
