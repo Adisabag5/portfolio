@@ -31,25 +31,34 @@ Lives at the repo root so it only loads for Angular work.
 ## Structure — core / features / shared
 ```
 src/app/
-  core/        # app-wide singletons: config, interceptors, guards, root services
-  features/    # one folder per feature; lazy-loaded; owns its components (+ any state/data access it needs)
-  shared/      # dumb, reusable components/directives/pipes — no feature dependencies
+  core/        # services, data and models — loose files, no components
+  features/    # ONE folder per routed page; lazy-loaded
+  shared/      # ONE folder per reusable component/directive — no feature dependencies
 ```
-- Lazy-load features with `loadComponent` / `loadChildren` and route-level `providers`.
+- **The tree is exactly two levels deep: `core|features|shared` → the item.** No folder
+  inside those three ever contains another folder. A page that needs sub-components does
+  not nest them — they go in `shared/` as siblings.
+- `features/<name>/` holds only that page's `<name>.ts/.html/.scss/.spec.ts`. Services,
+  data and models live in `core/` as flat files (`projects.service.ts`, `projects.data.ts`,
+  `project.model.ts`), not in per-feature `data/` or `models/` folders.
+- Lazy-load every page with `loadComponent` and route-level `providers`. Routes all live in
+  `app.routes.ts`; sibling pages don't need child route files.
 - **Lazy-load is mandatory, not optional.** Nothing renders until it's needed.
 - Use barrel `index.ts` files sparingly (public surface of a feature/shared only).
 
 ## Lazy loading & on-scroll rendering
-- **A page never renders all its sections at once.** Each section of a scrolling page is
-  wrapped in `@defer (on viewport)` with a `@placeholder`, so its code chunk and DOM load
-  only when the user scrolls it into view. This is a hard rule for every multi-section page.
-- The first (above-the-fold) block may add `prefetch on idle` so its chunk is ready without
-  blocking first paint.
+- **The route is the unit of code-splitting.** The site is multi-page: every page is its own
+  feature with its own route, lazily loaded via `loadComponent` / `loadChildren`. Nothing
+  ships until it is navigated to. This is a hard rule — no eagerly-imported page components.
+- **`@defer (on viewport)` is for blocks below the fold *within* a page**, not for pages.
+  Once a route's chunk has loaded, wrapping its only section in `@defer` buys nothing; use it
+  where a single page genuinely has further heavy blocks the visitor may never scroll to
+  (e.g. a project detail page's cover, deep-dive and next-project blocks).
 - Each `@defer` block must have a `@placeholder` (a sized skeleton) to reserve layout and
   give the viewport trigger something to observe.
-- Anything that must react to a section appearing (e.g. scroll-spy) lives in a directive on
-  the section itself, so it wires up when that section lazily renders — never a one-shot
-  query from a parent.
+- The above-the-fold block of a page renders eagerly, so first paint is never a skeleton.
+- Anything that must react to a block appearing lives in a directive on that block, so it
+  wires up when the block lazily renders — never a one-shot query from a parent.
 
 ## Templates
 - **New control flow only:** `@if` / `@for` / `@switch`. Never `*ngIf` / `*ngFor`.
@@ -93,5 +102,8 @@ src/app/
   `block--modifier`. One flat, readable name per element.
 - **TypeScript identifiers are camelCase** (`cvUrl`, `activeId`, `navLinks`). Types/classes
   are PascalCase. (CSS custom-property tokens keep their required `--token` syntax.)
-- Each shared item gets its own folder under `shared/<type>/<name>/`
-  (`shared/components/icon/`, `shared/directives/reveal/`) — never loose files in `shared/`.
+- Each shared item gets its own folder directly under `shared/` (`shared/icon/`,
+  `shared/reveal/`, `shared/project-card/`) — no `components/` or `directives/` grouping
+  layer, and never loose component files in `shared/` itself.
+- **A folder's name matches the files and the class inside it.** `features/projects/` holds
+  `projects.ts` → `export class Projects`, selector `app-projects`.

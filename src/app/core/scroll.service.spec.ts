@@ -9,13 +9,7 @@ describe('ScrollService', () => {
     service = TestBed.inject(ScrollService);
   });
 
-  it('defaults to home, not scrolled', () => {
-    expect(service.activeId()).toBe('home');
+  it('starts un-scrolled, so the header renders transparent', () => {
     expect(service.scrolled()).toBe(false);
-  });
-
-  it('updates the active section', () => {
-    service.setActive('work');
-    expect(service.activeId()).toBe('work');
   });
 });

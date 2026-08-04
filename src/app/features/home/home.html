@@ -1,34 +1,15 @@
-<!-- Stable id wrappers so in-page anchors (#home/#about/#work/#contact) always
-     resolve, even before the section's @defer content has loaded. Each section
-     still lazy-loads its own chunk + DOM when scrolled into view. -->
-<div id="home" appSectionSpy="home">
-  @defer (on viewport; prefetch on idle) {
-    <app-hero />
-  } @placeholder {
-    <div class="section-skeleton"></div>
-  }
-</div>
+<app-hero />
 
-<div id="about" appSectionSpy="about">
-  @defer (on viewport) {
-    <app-about />
-  } @placeholder {
-    <div class="section-skeleton"></div>
-  }
-</div>
+<!-- Below-the-fold blocks each get their own viewport trigger on top of the
+     route-level lazy load, so scrolling pulls them in one at a time. -->
+@defer (on viewport) {
+  <app-about />
+} @placeholder {
+  <div class="section-skeleton"></div>
+}
 
-<div id="work" appSectionSpy="work">
-  @defer (on viewport) {
-    <app-work />
-  } @placeholder {
-    <div class="section-skeleton"></div>
-  }
-</div>
-
-<div id="contact" appSectionSpy="contact">
-  @defer (on viewport) {
-    <app-contact />
-  } @placeholder {
-    <div class="section-skeleton"></div>
-  }
-</div>
+@defer (on viewport) {
+  <app-projects-teaser />
+} @placeholder {
+  <div class="section-skeleton"></div>
+}

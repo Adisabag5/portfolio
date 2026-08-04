@@ -1,13 +1,11 @@
 import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { SectionSpy } from '../../shared/directives/section-spy/section-spy.directive';
-import { Hero } from './hero/hero';
-import { About } from './about/about';
-import { Work } from './work/work';
-import { Contact } from './contact/contact';
+import { Hero } from '../../shared/hero/hero';
+import { About } from '../../shared/about/about';
+import { ProjectsTeaser } from '../../shared/projects-teaser/projects-teaser';
 
 @Component({
   selector: 'app-home',
-  imports: [SectionSpy, Hero, About, Work, Contact],
+  imports: [Hero, About, ProjectsTeaser],
   templateUrl: './home.html',
   styleUrl: './home.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,

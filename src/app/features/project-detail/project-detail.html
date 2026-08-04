@@ -1,0 +1,96 @@
+@if (project(); as project) {
+  <article class="detail">
+    <div class="detail-bg" aria-hidden="true"></div>
+
+    <!-- above the fold: renders eagerly so the page has something on first paint -->
+    <header class="detail-head" appReveal>
+      <a class="back-link" routerLink="/projects">
+        <app-icon name="arrow-left" [size]="15" />
+        <span>All projects</span>
+      </a>
+
+      <div class="detail-meta">
+        <span class="detail-year">{{ project.year }}</span>
+        <span aria-hidden="true">·</span>
+        <span>{{ project.role }}</span>
+      </div>
+
+      <h1 class="detail-title">{{ project.name }}</h1>
+      <p class="detail-summary">{{ project.summary }}</p>
+
+      <div class="detail-links">
+        @for (link of project.links; track link.url) {
+          <a class="detail-link" [href]="link.url" target="_blank" rel="noopener">
+            <app-icon [name]="link.icon" [size]="16" />
+            <span>{{ link.label }}</span>
+          </a>
+        }
+      </div>
+
+      <ul class="stack-strip">
+        @for (tech of stack(); track tech.label) {
+          <li class="stack-item">
+            @if (tech.logo; as logo) {
+              <img class="stack-logo" [src]="logo" alt="" aria-hidden="true" />
+            }
+            <span>{{ tech.label }}</span>
+          </li>
+        }
+      </ul>
+    </header>
+
+    <!-- everything below the fold loads as it is scrolled into view -->
+    @defer (on viewport) {
+      <section class="detail-block" appReveal>
+        @if (project.cover; as cover) {
+          <img class="detail-cover" [src]="cover" [alt]="project.name + ' — screenshot'" />
+        }
+
+        <ul class="highlights">
+          @for (highlight of project.highlights; track highlight) {
+            <li class="highlight">{{ highlight }}</li>
+          }
+        </ul>
+      </section>
+    } @placeholder {
+      <div class="block-skeleton"></div>
+    }
+
+    @defer (on viewport) {
+      <div class="detail-body" appReveal>
+        @for (section of project.sections; track section.heading) {
+          <section class="detail-section">
+            <h2 class="section-heading">{{ section.heading }}</h2>
+            @for (paragraph of section.body; track $index) {
+              <p class="section-paragraph">{{ paragraph }}</p>
+            }
+          </section>
+        }
+      </div>
+    } @placeholder {
+      <div class="block-skeleton"></div>
+    }
+
+    @defer (on viewport) {
+      @if (next(); as next) {
+        <a class="next-project" [routerLink]="['/projects', next.slug]">
+          <span class="ds-label">Next project</span>
+          <span class="next-name">{{ next.name }}</span>
+          <app-icon name="arrow-right" [size]="18" />
+        </a>
+      }
+    } @placeholder {
+      <div class="block-skeleton block-skeleton-sm"></div>
+    }
+  </article>
+} @else {
+  <section class="not-found">
+    <span class="ds-eyebrow">404</span>
+    <h1 class="not-found-title">No project here.</h1>
+    <p class="not-found-body">That link doesn't match anything in the catalogue.</p>
+    <a class="btn-grad" routerLink="/projects">
+      <span>See all projects</span>
+      <app-icon name="arrow-right" [size]="15" />
+    </a>
+  </section>
+}

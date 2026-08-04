@@ -1,0 +1,20 @@
+<section class="projects">
+  <div class="projects-bg" aria-hidden="true"></div>
+
+  <div class="projects-inner" appReveal>
+    <header class="projects-head">
+      <span class="ds-eyebrow">Projects</span>
+      <h1 class="projects-title">Things I've built.</h1>
+      <p class="projects-lead">
+        A few of the things I've designed, shipped and maintained — with the reasoning behind them,
+        not just the screenshots.
+      </p>
+    </header>
+
+    <div class="projects-grid">
+      @for (project of all(); track project.slug) {
+        <app-project-card [project]="project" />
+      }
+    </div>
+  </div>
+</section>

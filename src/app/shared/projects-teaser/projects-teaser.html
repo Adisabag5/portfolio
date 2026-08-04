@@ -1,0 +1,23 @@
+<section class="teaser">
+  <div class="teaser-bg" aria-hidden="true"></div>
+
+  <div class="teaser-inner" appReveal>
+    <header class="teaser-head">
+      <div>
+        <span class="ds-eyebrow">Projects</span>
+        <h2 class="teaser-title">Selected work.</h2>
+      </div>
+
+      <a class="teaser-all" routerLink="/projects">
+        <span>View all</span>
+        <app-icon name="arrow-right" [size]="16" />
+      </a>
+    </header>
+
+    <div class="teaser-grid">
+      @for (project of featured(); track project.slug) {
+        <app-project-card [project]="project" />
+      }
+    </div>
+  </div>
+</section>

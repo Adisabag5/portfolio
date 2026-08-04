@@ -78,6 +78,7 @@ body {
   letter-spacing: 0.18em;
   text-transform: uppercase;
   background: var(--grad);
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari needs the prefix to clip a gradient to text */
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -95,6 +96,7 @@ body {
 /* gradient text run inside a heading */
 .ds-grad-text {
   background: var(--grad);
+  /* stylelint-disable-next-line property-no-vendor-prefix -- Safari needs the prefix to clip a gradient to text */
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -127,9 +129,11 @@ body {
   }
 }
 
-/* reserves layout for a section that has not lazily rendered yet */
+/* Reserves layout for a block that has not lazily rendered yet. Deliberately
+   less than a full viewport: it only has to hold space and give the viewport
+   trigger something to observe, and a screen-tall blank reads as a broken page. */
 .section-skeleton {
-  min-height: 100vh;
+  min-height: 60vh;
 }
 
 /* scroll-reveal: each section fades up as it enters the viewport */

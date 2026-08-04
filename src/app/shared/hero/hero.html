@@ -1,0 +1,42 @@
+<section class="hero">
+  <!-- pastel light pools + drifting blobs (decorative) -->
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-blob hero-blob-peach" aria-hidden="true"></div>
+  <div class="hero-blob hero-blob-lav" aria-hidden="true"></div>
+
+  <div class="hero-inner" appReveal>
+    <!-- LEFT: intro -->
+    <div class="hero-intro">
+      <h1 class="hero-title">Hi, it's me<br />Adi.</h1>
+      <p class="hero-lead">
+        Senior full-stack developer in Tel Aviv. 5+ years architecting Angular applications
+        end-to-end — from state-management and API design to deploy — now shipping at higher
+        velocity with AI-assisted workflows.
+      </p>
+      <div class="hero-cta">
+        <a class="btn-grad" routerLink="/work">
+          View Work
+          <app-icon name="arrow-right" [size]="15" />
+        </a>
+      </div>
+    </div>
+
+    <!-- RIGHT: avatar + floating tech tiles -->
+    <div class="hero-media">
+      <div class="hero-glow" aria-hidden="true"></div>
+
+      <img
+        class="hero-avatar"
+        src="hero-avatar.png"
+        alt="Adi Sabag"
+        width="520"
+        height="520"
+      />
+
+      <div class="tile tile-angular"><app-icon name="angular" [size]="28" /></div>
+      <div class="tile tile-ts">TS</div>
+      <div class="tile tile-js">JS</div>
+      <div class="tile tile-node"><app-icon name="node" [size]="28" /></div>
+    </div>
+  </div>
+</section>

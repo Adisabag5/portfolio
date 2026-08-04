@@ -1,0 +1,24 @@
+<nav class="nav" [class.is-scrolled]="scroll.scrolled()">
+  <div class="nav-inner">
+    <a class="brand-link" routerLink="/" aria-label="Adi Sabag — home">
+      <app-brand />
+    </a>
+
+    <div class="nav-links">
+      @for (link of links; track link.path) {
+        <a
+          class="nav-link"
+          [routerLink]="link.path"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: link.exact ?? false }"
+          >{{ link.label }}</a
+        >
+      }
+    </div>
+
+    <a class="btn-grad nav-cv" [href]="cvUrl" target="_blank" rel="noopener" aria-label="Download CV">
+      <span class="nav-cv-label">Download CV</span>
+      <app-icon name="download" [size]="15" />
+    </a>
+  </div>
+</nav>

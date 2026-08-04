@@ -1,4 +1,13 @@
+/* Column shell so short pages still push the footer to the bottom of the
+   viewport — the single scrolling page never needed this, standalone
+   About / Contact pages do. */
 :host {
-  display: block;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
   overflow-x: hidden;
+}
+
+main {
+  flex: 1;
 }
