@@ -54,6 +54,70 @@ export const PROJECTS: readonly Project[] = [
   },
 
   {
+    slug: 'movie-library',
+    name: 'Movie Library',
+    tagline: 'A TMDB browser where every shareable piece of state lives in the URL.',
+    summary:
+      'A movie and series browser built on the TMDB API: browse, filter, search, and keep a personal collection that survives a reload. React 19 with a strict split between server state and client state, and any view reproducible from its URL alone.',
+    year: '2026',
+    role: 'Design & build',
+    featured: true,
+    cover: 'projects/movie-library.jpg',
+    stack: ['React', 'TypeScript', 'Vite', 'TanStack Query', 'Zustand', 'Tailwind CSS', 'Vitest'],
+    links: [
+      {
+        label: 'View source',
+        url: 'https://github.com/Adisabag5/movie-library',
+        icon: 'github',
+      },
+      { label: 'Live demo', url: 'https://movie-library-psi.vercel.app/', icon: 'external-link' },
+    ],
+    highlights: [
+      'TanStack Query owns the network; Zustand owns the one thing that is not',
+      'Page, filters and search live in the URL — links and back/forward just work',
+      'One queryOptions factory per resource, so a key and its fetcher cannot drift',
+      '44 tests at 84% statement coverage, driving the real query and HTTP layers',
+    ],
+    sections: [
+      {
+        heading: 'Server state and client state are different problems',
+        body: [
+          'TanStack Query owns everything that arrives over the network; Zustand owns the one thing that does not, which is the saved collection. Drawing that line first meant there is no hand-rolled useEffect-plus-useState fetching anywhere in the codebase, and no component holding a half-copy of something the cache already knows.',
+          'The correctness detail that matters is cache keys. Each resource gets exactly one queryOptions() factory, so its key and its fetcher are written together, once. Before that, the home page and the browse page were fetching the same URL into two different cache entries — the kind of bug that never throws, it just quietly doubles your requests.',
+        ],
+      },
+      {
+        heading: 'The URL is the state',
+        body: [
+          'Page, filters and search are all query parameters. A refresh, a back button press or a pasted link all reproduce the same view, because there is no second copy of that state hiding in a component.',
+          'Search is the one place where the input is deliberately not purely controlled. A local draft updates on every keystroke so typing stays responsive, while the URL holds only the committed value, written with replace so that searching does not bury the back button under one history entry per character.',
+        ],
+      },
+      {
+        heading: 'Working around what TMDB will not do',
+        body: [
+          'TMDB has no endpoint that does text search and structured filtering at the same time. Rather than pretend otherwise, the app treats them as mutually exclusive modes: once there is a search term it calls /search and visibly disables the filters with an explanation, instead of leaving controls that silently stop mattering.',
+          'Genres are a similar story. Movie and TV genre IDs are not the same list — film has Action as 28, television has Action & Adventure as 10759, and only eight IDs overlap at all. Multiple genres also have to be joined with a pipe rather than a comma, because TMDB reads a comma as AND and would return almost nothing.',
+        ],
+      },
+      {
+        heading: 'Failure modes, decided up front',
+        body: [
+          'The TMDB fetcher takes a required AbortSignal rather than an optional one. That is a small type-level decision with a real consequence: an uncancellable request is not something you can accidentally write, so a stale response overwriting a newer one is impossible by construction.',
+          'Errors carry their HTTP status on a custom TmdbError, which lets the retry policy tell the difference between "this id does not exist" and "the server is having a bad day" — a 404 never retries, a 5xx does. The persisted collection needed the same kind of care: Zustand persist without a migrate function silently wipes stored state the first time a version number moves.',
+        ],
+      },
+      {
+        heading: 'Accessibility, measured rather than assumed',
+        body: [
+          'Every colour pair is checked against WCAG AA with real measurement rather than judgement by eye, which caught two failures during a rebrand that looked perfectly fine on screen: button text on the accent colour at 3.53, and card titles on paper at 4.43. They ship at 5.17 and 5.76.',
+          'The custom controls hide the native inputs instead of replacing them, so semantics, keyboard behaviour and focus all still come from the browser. Animation follows the same instinct — CSS plus a small IntersectionObserver hook, no library, and the hook fails open so a visitor gets un-animated content rather than content that never appears.',
+        ],
+      },
+    ],
+  },
+
+  {
     slug: 'realtime-delivery-tracking',
     name: 'Realtime Delivery Tracking',
     tagline: 'Live GPS tracking and dispatch for a last-mile delivery fleet.',
