@@ -30,7 +30,14 @@
         @for (tech of stack(); track tech.label) {
           <li class="stack-item">
             @if (tech.logo; as logo) {
-              <img class="stack-logo" [src]="logo" alt="" aria-hidden="true" />
+              <img
+                class="stack-logo"
+                [src]="logo"
+                alt=""
+                aria-hidden="true"
+                width="15"
+                height="15"
+              />
             }
             <span>{{ tech.label }}</span>
           </li>
@@ -38,10 +45,18 @@
       </ul>
     </header>
 
-    @defer (on viewport) {
+    @defer (on viewport; hydrate on viewport) {
       <section class="detail-block" appReveal>
         @if (project.cover; as cover) {
-          <img class="detail-cover" [src]="cover" [alt]="project.name + ' — screenshot'" />
+          <img
+            class="detail-cover"
+            [src]="cover"
+            [alt]="project.name + ' — screenshot'"
+            width="1600"
+            height="1000"
+            loading="lazy"
+            decoding="async"
+          />
         }
 
         <ul class="highlights">
@@ -54,7 +69,7 @@
       <div class="block-skeleton"></div>
     }
 
-    @defer (on viewport) {
+    @defer (on viewport; hydrate on viewport) {
       <div class="detail-body" appReveal>
         @for (section of project.sections; track section.heading) {
           <section class="detail-section">
@@ -69,7 +84,7 @@
       <div class="block-skeleton"></div>
     }
 
-    @defer (on viewport) {
+    @defer (on viewport; hydrate on viewport) {
       @if (next(); as next) {
         <a class="next-project" [routerLink]="['/projects', next.slug]">
           <span class="ds-label">Next project</span>

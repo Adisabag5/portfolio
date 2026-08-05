@@ -22,12 +22,22 @@
     <div class="hero-media">
       <div class="hero-glow" aria-hidden="true"></div>
 
-      <img class="hero-avatar" src="hero-avatar.png" alt="Adi Sabag" width="520" height="520" />
+      <img
+        class="hero-avatar"
+        src="hero-avatar.png"
+        alt="Adi Sabag"
+        width="920"
+        height="920"
+        fetchpriority="high"
+        decoding="async"
+      />
 
-      <div class="tile tile-angular"><app-icon name="angular" [size]="28" /></div>
-      <div class="tile tile-ts">TS</div>
-      <div class="tile tile-js">JS</div>
-      <div class="tile tile-node"><app-icon name="node" [size]="28" /></div>
+      <div class="tile tile-angular" aria-hidden="true">
+        <app-icon name="angular" [size]="28" />
+      </div>
+      <div class="tile tile-ts" aria-hidden="true">TS</div>
+      <div class="tile tile-js" aria-hidden="true">JS</div>
+      <div class="tile tile-node" aria-hidden="true"><app-icon name="node" [size]="28" /></div>
     </div>
   </div>
 </section>

@@ -2,7 +2,7 @@
 
 Personal site for a full-stack developer in Tel Aviv. Built as an engineering exercise rather than a template drop: Angular 21, fully standalone and zoneless, every page code-split behind its own route and prerendered to static HTML at build time.
 
-**Stack** — Angular 21 · TypeScript (strict) · SCSS · Vitest · Angular SSR
+**Stack** — Angular 21 · TypeScript (strict) · SCSS · Vitest · prerendered to static HTML
 
 ---
 
@@ -16,7 +16,7 @@ npm start
 | | |
 |---|---|
 | `npm start` | dev server on `:4200` |
-| `npm run build` | production build + prerender |
+| `npm run build` | production build + prerender → `dist/portfolio-site/browser/` |
 | `npm test` | Vitest |
 | `npm run lint` | ESLint + Angular template rules |
 
@@ -56,7 +56,9 @@ Pages hold no sub-components. The hero belongs to the home page conceptually, bu
 
 **The route is the unit of code-splitting.** Every page is lazily loaded via `loadComponent`; nothing ships until it is navigated to. `@defer (on viewport)` is reserved for blocks *below the fold within* a page — the about and selected-work sections on the home page, a case study's deep-dive. Once a route's chunk has loaded, deferring its only section buys nothing.
 
-**Prerendered, then hydrated.** All eight routes render to static HTML at build time, including one per project via `getPrerenderParams`. Hydration uses event replay, so interactions that land before it finishes aren't dropped. First paint is static markup with no data fetch in front of it.
+**Static output, incrementally hydrated.** All eight routes render to finished HTML at build time, including one per project via `getPrerenderParams`. The build emits `dist/portfolio-site/browser/` and nothing else — there is no Node server to run, because every route is known at compile time and the site fetches no data at runtime. Hydration uses event replay so interactions landing before it completes aren't dropped, and incremental hydration keeps `@defer` blocks in the prerendered markup instead of shipping empty skeletons to crawlers.
+
+**Progressive enhancement over decoration.** The scroll-reveal animation is scoped behind a `.js` class set before first paint. Without JavaScript the prerendered HTML renders fully visible rather than at `opacity: 0` waiting for an observer that will never run.
 
 **Content is typed, not authored in markup.** Project case studies are structured data — `{ heading, body: string[] }` — not markdown or HTML strings. No parser dependency, no sanitizer, and every case study keeps the same visual rhythm regardless of who wrote the copy. Adding a project means editing `core/projects.data.ts` and nothing else.
 

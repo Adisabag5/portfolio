@@ -17,6 +17,7 @@
           [attr.target]="channel.external ? '_blank' : null"
           [attr.rel]="channel.external ? 'noopener' : null"
           [title]="channel.name"
+          [attr.aria-label]="channel.name"
         >
           <app-icon [name]="channel.icon" [size]="34" />
         </a>

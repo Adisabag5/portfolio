@@ -44,8 +44,8 @@
   z-index: 1;
   max-width: 1180px;
   margin: 0 auto;
-  min-height: 100svh;
-  padding: 104px var(--space-6) var(--space-8);
+  min-height: min(100svh, 760px);
+  padding: var(--page-top) var(--space-6) var(--space-8);
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
   gap: var(--space-6);
@@ -78,7 +78,7 @@
 .hero-media {
   position: relative;
   width: 100%;
-  max-width: 520px;
+  max-width: 460px;
   aspect-ratio: 1;
   margin-inline: auto;
   display: flex;
@@ -105,17 +105,15 @@
   /* stylelint-disable-next-line property-no-vendor-prefix -- Safari needs the prefix to feather the avatar edge */
   -webkit-mask-image: radial-gradient(
     circle closest-side at 50% 50%,
-    #000 46%,
-    rgb(0 0 0 / 50%) 68%,
-    rgb(0 0 0 / 14%) 86%,
-    transparent 100%
+    #000 66%,
+    rgb(0 0 0 / 70%) 84%,
+    transparent 99%
   );
   mask-image: radial-gradient(
     circle closest-side at 50% 50%,
-    #000 46%,
-    rgb(0 0 0 / 50%) 68%,
-    rgb(0 0 0 / 14%) 86%,
-    transparent 100%
+    #000 66%,
+    rgb(0 0 0 / 70%) 84%,
+    transparent 99%
   );
 }
 
@@ -195,7 +193,7 @@
     grid-template-columns: 1fr;
     gap: var(--space-5);
     text-align: center;
-    padding: 120px var(--space-4) var(--space-7);
+    padding: var(--page-top) var(--space-4) var(--space-7);
     min-height: auto;
   }
 

@@ -1,12 +1,12 @@
 <app-hero />
 
-@defer (on viewport) {
+@defer (on viewport; hydrate on viewport) {
   <app-about />
 } @placeholder {
   <div class="section-skeleton"></div>
 }
 
-@defer (on viewport) {
+@defer (on viewport; hydrate on viewport) {
   <app-projects-teaser />
 } @placeholder {
   <div class="section-skeleton"></div>

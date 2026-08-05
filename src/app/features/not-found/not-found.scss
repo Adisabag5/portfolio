@@ -1,10 +1,7 @@
 .not-found {
   position: relative;
   overflow: hidden;
-  display: flex;
-  align-items: center;
-  min-height: 100vh;
-  padding: 150px var(--space-6) 120px;
+  padding: var(--page-top) var(--space-6) var(--page-bottom);
 }
 
 .not-found-bg {
@@ -44,6 +41,6 @@
 
 @media (width <= 720px) {
   .not-found {
-    padding: 128px var(--space-4) 96px;
+    padding: var(--page-top) var(--space-4) var(--page-bottom);
   }
 }

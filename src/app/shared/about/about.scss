@@ -2,7 +2,7 @@
   position: relative;
   overflow: hidden;
   background: var(--bg-2);
-  padding: 128px var(--space-6);
+  padding: var(--space-8) var(--space-6);
 }
 
 .about-bg {
@@ -87,7 +87,7 @@
   /* stylelint-disable-next-line property-no-vendor-prefix -- Safari needs the prefix for backdrop-filter */
   -webkit-backdrop-filter: blur(8px);
   border: 1px solid var(--glass-tile-border);
-  color: var(--lav-deep);
+  color: var(--lav-text);
   box-shadow: var(--shadow-sm);
   display: flex;
   align-items: center;
@@ -102,7 +102,7 @@
 }
 
 a.detail:hover .detail-label {
-  color: var(--lav-deep);
+  color: var(--lav-text);
 }
 
 .toolbox {
@@ -147,7 +147,7 @@ a.detail:hover .detail-label {
 
 @media (width <= 860px) {
   .about {
-    padding: 96px var(--space-4);
+    padding: var(--space-7) var(--space-4);
   }
 
   .about-inner {

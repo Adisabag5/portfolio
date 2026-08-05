@@ -1,5 +1,13 @@
-import { ChangeDetectionStrategy, Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  ElementRef,
+  afterNextRender,
+  inject,
+  viewChild,
+} from '@angular/core';
+import { NavigationEnd, Router, RouterOutlet } from '@angular/router';
+import { filter } from 'rxjs';
 import { SiteNav } from './shared/site-nav/site-nav';
 import { Footer } from './shared/footer/footer';
 
@@ -10,4 +18,20 @@ import { Footer } from './shared/footer/footer';
   styleUrl: './app.scss',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
-export class App {}
+export class App {
+  private readonly router = inject(Router);
+  private readonly main = viewChild.required<ElementRef<HTMLElement>>('main');
+
+  constructor() {
+    afterNextRender(() => {
+      let armed = this.router.navigated;
+      this.router.events.pipe(filter((event) => event instanceof NavigationEnd)).subscribe(() => {
+        if (!armed) {
+          armed = true;
+          return;
+        }
+        this.main().nativeElement.focus({ preventScroll: true });
+      });
+    });
+  }
+}

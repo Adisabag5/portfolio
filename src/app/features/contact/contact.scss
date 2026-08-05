@@ -2,7 +2,7 @@
   position: relative;
   overflow: hidden;
   background: var(--bg);
-  padding: 150px var(--space-6) 132px;
+  padding: var(--page-top) var(--space-6) var(--page-bottom);
 }
 
 .contact-bg {
@@ -80,6 +80,6 @@
 
 @media (width <= 720px) {
   .contact {
-    padding: 128px var(--space-4) 96px;
+    padding: var(--page-top) var(--space-4) var(--page-bottom);
   }
 }

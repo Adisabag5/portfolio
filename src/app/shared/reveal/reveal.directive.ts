@@ -1,10 +1,11 @@
-import { Directive, ElementRef, afterNextRender, inject } from '@angular/core';
+import { DestroyRef, Directive, ElementRef, afterNextRender, inject } from '@angular/core';
 
 @Directive({
   selector: '[appReveal]',
 })
 export class Reveal {
   private readonly host = inject<ElementRef<HTMLElement>>(ElementRef);
+  private readonly destroyRef = inject(DestroyRef);
 
   constructor() {
     afterNextRender(() => {
@@ -28,6 +29,7 @@ export class Reveal {
       );
 
       observer.observe(el);
+      this.destroyRef.onDestroy(() => observer.disconnect());
     });
   }
 }

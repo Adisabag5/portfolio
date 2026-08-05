@@ -4,19 +4,22 @@
   --surface: #fff;
   --ink: #16181d;
   --ink-2: #585a66;
-  --ink-3: #9b9ca8;
+  --ink-3: #6b6d79;
   --on-accent: #fff;
   --lav: #b7a6eb;
   --lav-deep: #8e79dd;
+  --lav-text: #6a51c2;
   --lav-soft: #eeeafb;
   --coral: #f2917e;
   --accent: #ee8a78;
   --accent-deep: #e0735c;
+  --accent-text: #b34a35;
   --accent-soft: #fce9e6;
   --green: #1fa77a;
   --green-soft: #e4f4ee;
   --grad: linear-gradient(100deg, #f7a8c4 0%, #f1907d 52%, #f8b277 100%);
   --grad-lav: linear-gradient(140deg, #c6b5f2 0%, #9a84e2 100%);
+  --grad-text: linear-gradient(100deg, #c2416b 0%, #b34a35 52%, #96601a 100%);
   --grad-logo: linear-gradient(
     135deg,
     #4ec3f0 0%,
@@ -60,6 +63,15 @@
   --space-6: 40px;
   --space-7: 54px;
   --space-8: 80px;
-  --sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+  --page-top: 112px;
+  --page-bottom: 104px;
+  --sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --mono: ui-monospace, 'SF Mono', menlo, monospace;
+}
+
+@media (width <= 720px) {
+  :root {
+    --page-top: 88px;
+    --page-bottom: 80px;
+  }
 }

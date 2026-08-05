@@ -49,3 +49,37 @@ describe('ProjectsService', () => {
     expect(new Set(slugs).size).toBe(slugs.length);
   });
 });
+
+describe('projects data integrity', () => {
+  it('gives every project the fields the cards and detail page render', () => {
+    for (const project of PROJECTS) {
+      expect(project.slug).toMatch(/^[a-z0-9-]+$/);
+      expect(project.name.length).toBeGreaterThan(0);
+      expect(project.tagline.length).toBeGreaterThan(0);
+      expect(project.summary.length).toBeGreaterThan(0);
+      expect(project.stack.length).toBeGreaterThan(0);
+      expect(project.sections.length).toBeGreaterThan(0);
+    }
+  });
+
+  it('points every outbound link at https', () => {
+    const bad = PROJECTS.flatMap((p) => p.links)
+      .map((l) => l.url)
+      .filter((url) => !url.startsWith('https://'));
+
+    expect(bad).toEqual([]);
+  });
+
+  it('keeps cover paths relative so they resolve against the deployed base href', () => {
+    const covers = PROJECTS.map((p) => p.cover).filter((c): c is string => !!c);
+
+    for (const cover of covers) {
+      expect(cover.startsWith('/')).toBe(false);
+      expect(cover).toMatch(/\.(png|jpg|jpeg|webp|avif)$/);
+    }
+  });
+
+  it('features enough projects to fill the home teaser', () => {
+    expect(PROJECTS.filter((p) => p.featured).length).toBeGreaterThanOrEqual(3);
+  });
+});

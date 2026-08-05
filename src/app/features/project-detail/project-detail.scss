@@ -2,7 +2,7 @@
   position: relative;
   overflow: hidden;
   display: block;
-  padding: 150px var(--space-6) 120px;
+  padding: var(--page-top) var(--space-6) var(--page-bottom);
 }
 
 .detail-bg {
@@ -36,7 +36,7 @@
   transition: color 0.2s ease;
 
   &:hover {
-    color: var(--accent-deep);
+    color: var(--accent-text);
   }
 }
 
@@ -53,7 +53,7 @@
 }
 
 .detail-year {
-  color: var(--accent-deep);
+  color: var(--accent-text);
 }
 
 .detail-title {
@@ -138,7 +138,9 @@
 
 .detail-cover {
   width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top center;
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-md);
@@ -255,10 +257,10 @@
 
 @media (width <= 720px) {
   .detail {
-    padding: 128px var(--space-4) 96px;
+    padding: var(--page-top) var(--space-4) var(--page-bottom);
   }
 
   .not-found {
-    padding: 160px var(--space-4) 120px;
+    padding: var(--page-top) var(--space-4) var(--page-bottom);
   }
 }
