@@ -1,4 +1,51 @@
+@mixin dark-tokens {
+  color-scheme: dark;
+
+  --bg: #131019;
+  --bg-2: #191524;
+  --surface: #201b2d;
+  --ink: #f4f2f9;
+  --ink-2: #b9b3c9;
+  --ink-3: #9b95ab;
+  --lav: #c4b5f2;
+  --lav-deep: #a892ea;
+  --lav-text: #c9baf7;
+  --lav-soft: #262038;
+  --coral: #f4a08f;
+  --accent: #f09a87;
+  --accent-deep: #f4b0a0;
+  --accent-text: #f5a894;
+  --accent-soft: #3a2620;
+  --green: #4cd6a5;
+  --green-soft: #16352b;
+  --grad-text: linear-gradient(100deg, #f9b6cd 0%, #f5a08c 52%, #f9c48c 100%);
+  --border: rgb(255 255 255 / 10%);
+  --border-strong: rgb(255 255 255 / 18%);
+  --glass-tile-bg: rgb(255 255 255 / 7%);
+  --glass-tile-border: rgb(255 255 255 / 13%);
+  --glass-card-bg: rgb(255 255 255 / 5%);
+  --glass-card-border: rgb(255 255 255 / 11%);
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
+  --shadow-md: 0 2px 6px rgb(0 0 0 / 35%), 0 18px 40px -20px rgb(0 0 0 / 65%);
+  --shadow-glow: 0 10px 26px -10px rgb(238 138 120 / 40%);
+  --shadow-logo: 0 8px 18px -8px rgb(142 121 221 / 55%);
+  --shadow-icon: drop-shadow(0 6px 9px rgb(0 0 0 / 45%));
+  --pool-lav: #221c36;
+  --pool-pink: #2c1d2b;
+  --pool-blue: #172030;
+  --pool-lav-2: #251d3a;
+  --pool-pink-2: #2b1e2e;
+  --blob-peach: #3c2318;
+  --blob-lav: #241e3a;
+  --glow-peach: #35231a;
+  --glow-pink: #2f1e2c;
+  --nav-bg-scrolled: rgb(19 16 25 / 78%);
+  --logo-chip-bg: rgb(255 255 255 / 90%);
+}
+
 :root {
+  color-scheme: light;
+
   --bg: #fcfbfe;
   --bg-2: #f5f3fb;
   --surface: #fff;
@@ -6,6 +53,8 @@
   --ink-2: #585a66;
   --ink-3: #6b6d79;
   --on-accent: #fff;
+  --on-grad: #16181d;
+  --logo-chip-bg: transparent;
   --lav: #b7a6eb;
   --lav-deep: #8e79dd;
   --lav-text: #6a51c2;
@@ -63,10 +112,20 @@
   --space-6: 40px;
   --space-7: 54px;
   --space-8: 80px;
-  --page-top: 112px;
+  --page-top: 90px;
   --page-bottom: 104px;
   --sans: 'Plus Jakarta Sans Variable', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --mono: ui-monospace, 'SF Mono', menlo, monospace;
+}
+
+:root[data-theme='dark'] {
+  @include dark-tokens;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    @include dark-tokens;
+  }
 }
 
 @media (width <= 720px) {

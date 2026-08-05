@@ -16,9 +16,21 @@
       }
     </div>
 
-    <a class="btn-grad nav-cv" [href]="cvUrl" download aria-label="Download CV">
-      <span class="nav-cv-label">Download CV</span>
-      <app-icon name="download" [size]="15" />
-    </a>
+    <div class="nav-actions">
+      <button
+        type="button"
+        class="theme-toggle"
+        [attr.aria-pressed]="theme.isDark()"
+        [attr.aria-label]="theme.isDark() ? 'Switch to light theme' : 'Switch to dark theme'"
+        (click)="theme.toggle()"
+      >
+        <app-icon [name]="theme.isDark() ? 'sun' : 'moon'" [size]="17" />
+      </button>
+
+      <a class="btn-grad nav-cv" [href]="cvUrl" download aria-label="Download CV">
+        <span class="nav-cv-label">Download CV</span>
+        <app-icon name="download" [size]="15" />
+      </a>
+    </div>
   </div>
 </nav>

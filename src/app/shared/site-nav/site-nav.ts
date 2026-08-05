@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 import { ScrollService } from '../../core/scroll.service';
+import { ThemeService } from '../../core/theme.service';
 import { Brand } from '../brand/brand';
 import { Icon } from '../icon/icon';
 
@@ -20,6 +21,7 @@ interface NavLink {
 })
 export class SiteNav {
   protected readonly scroll = inject(ScrollService);
+  protected readonly theme = inject(ThemeService);
 
   protected readonly links: readonly NavLink[] = [
     { label: 'Home', path: '/', exact: true },

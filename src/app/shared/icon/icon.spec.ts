@@ -16,6 +16,8 @@ const ALL_ICONS: readonly IconName[] = [
   'gmail',
   'whatsapp',
   'phone-call',
+  'sun',
+  'moon',
 ];
 
 async function render(name: IconName, size = 24) {

@@ -14,7 +14,9 @@ export type IconName =
   | 'linkedin'
   | 'gmail'
   | 'whatsapp'
-  | 'phone-call';
+  | 'phone-call'
+  | 'sun'
+  | 'moon';
 
 @Component({
   selector: 'app-icon',
