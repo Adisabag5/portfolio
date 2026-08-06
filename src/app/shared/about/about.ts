@@ -41,7 +41,6 @@ export class About {
     { name: 'Sass', src: 'logos/sass.svg' },
     { name: 'Node.js', src: 'logos/nodejs.svg' },
     { name: 'Express', src: 'logos/express.svg' },
-    { name: 'Java', src: 'logos/java.svg' },
     { name: 'MySQL', src: 'logos/mysql.svg' },
     { name: 'Git', src: 'logos/git.svg' },
     { name: 'Jenkins', src: 'logos/jenkins.svg' },
