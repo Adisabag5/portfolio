@@ -1,17 +1,6 @@
 .contact {
   position: relative;
-  overflow: hidden;
-  background: var(--bg);
   padding: var(--page-top) var(--space-6) var(--page-bottom);
-}
-
-.contact-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background:
-    radial-gradient(52% 62% at 50% 116%, var(--pool-pink) 0%, transparent 60%),
-    radial-gradient(42% 52% at 50% -16%, var(--pool-lav) 0%, transparent 60%), var(--bg);
 }
 
 .contact-inner {

@@ -1,16 +1,6 @@
 .projects {
   position: relative;
-  overflow: hidden;
   padding: var(--page-top) var(--space-6) var(--page-bottom);
-}
-
-.projects-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background:
-    radial-gradient(50% 40% at 8% 0%, var(--pool-lav) 0%, transparent 62%),
-    radial-gradient(46% 38% at 95% 8%, var(--glow-peach) 0%, transparent 60%), var(--bg);
 }
 
 .projects-inner {

@@ -1,0 +1,39 @@
+<section class="upcoming">
+  <header class="upcoming-head">
+    <span class="ds-eyebrow">Coming soon</span>
+    <h2 class="upcoming-title">In the workshop.</h2>
+  </header>
+
+  <ul class="upcoming-list">
+    @for (item of items(); track item.name) {
+      <li class="upcoming-card">
+        <div class="upcoming-meta">
+          <span class="upcoming-stage">{{ item.stage }}</span>
+          <span class="upcoming-percent">{{ item.progress }}%</span>
+        </div>
+
+        <h3 class="upcoming-name">{{ item.name }}</h3>
+        <p class="upcoming-tagline">{{ item.tagline }}</p>
+
+        <div
+          class="upcoming-track"
+          role="progressbar"
+          [attr.aria-label]="item.name + ' — ' + item.stage"
+          [attr.aria-valuenow]="item.progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+        >
+          <span class="upcoming-fill" [style.width.%]="item.progress"></span>
+        </div>
+
+        @if (item.stack.length) {
+          <div class="upcoming-stack">
+            @for (tech of item.stack; track tech) {
+              <span class="tag">{{ tech }}</span>
+            }
+          </div>
+        }
+      </li>
+    }
+  </ul>
+</section>

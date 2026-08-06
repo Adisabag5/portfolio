@@ -1,40 +1,6 @@
 .about {
   position: relative;
-  overflow: hidden;
-  background: var(--bg-2);
   padding: var(--space-8) var(--space-6);
-}
-
-.about-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background:
-    radial-gradient(56% 46% at 86% 6%, var(--pool-lav-2) 0%, transparent 60%),
-    radial-gradient(50% 46% at 6% 16%, var(--pool-pink-2) 0%, transparent 58%), var(--bg-2);
-}
-
-.about-orb {
-  position: absolute;
-  z-index: 0;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--surface) 0%, transparent 70%);
-}
-
-.about-orb-1 {
-  top: 9%;
-  left: -5%;
-  width: 340px;
-  height: 340px;
-  opacity: 0.7;
-}
-
-.about-orb-2 {
-  bottom: -7%;
-  right: -3%;
-  width: 380px;
-  height: 380px;
-  opacity: 0.55;
 }
 
 .about-inner {

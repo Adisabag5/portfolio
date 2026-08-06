@@ -1,6 +1,6 @@
 import { Injectable, computed, signal } from '@angular/core';
-import { Project } from './project.model';
-import { PROJECTS } from './projects.data';
+import { Project, UpcomingProject } from './project.model';
+import { PROJECTS, UPCOMING } from './projects.data';
 
 const STACK_LOGOS: Readonly<Record<string, string>> = {
   angular: 'angular.svg',
@@ -22,8 +22,10 @@ const STACK_LOGOS: Readonly<Record<string, string>> = {
 @Injectable({ providedIn: 'root' })
 export class ProjectsService {
   private readonly projects = signal<readonly Project[]>(PROJECTS);
+  private readonly upcomingProjects = signal<readonly UpcomingProject[]>(UPCOMING);
 
   readonly all = this.projects.asReadonly();
+  readonly upcoming = this.upcomingProjects.asReadonly();
   readonly featured = computed(() => this.all().filter((project) => project.featured));
 
   bySlug(slug: string): Project | undefined {

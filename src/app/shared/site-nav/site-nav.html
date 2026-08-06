@@ -17,6 +17,11 @@
     </div>
 
     <div class="nav-actions">
+      <a class="btn-grad nav-cv" [href]="cvUrl" download aria-label="Download CV">
+        <span class="nav-cv-label">Download CV</span>
+        <app-icon name="download" [size]="15" />
+      </a>
+
       <button
         type="button"
         class="theme-toggle"
@@ -26,11 +31,6 @@
       >
         <app-icon [name]="theme.isDark() ? 'sun' : 'moon'" [size]="17" />
       </button>
-
-      <a class="btn-grad nav-cv" [href]="cvUrl" download aria-label="Download CV">
-        <span class="nav-cv-label">Download CV</span>
-        <app-icon name="download" [size]="15" />
-      </a>
     </div>
   </div>
 </nav>

@@ -1,4 +1,4 @@
-import { Project } from './project.model';
+import { Project, UpcomingProject } from './project.model';
 
 export const PROJECTS: readonly Project[] = [
   {
@@ -48,6 +48,71 @@ export const PROJECTS: readonly Project[] = [
         heading: 'Rendering strategy',
         body: [
           'The site is prerendered at build time and hydrated on the client with event replay, so interactions that happen before hydration finishes are not dropped. First paint is static HTML with no data fetching in front of it.',
+        ],
+      },
+    ],
+  },
+
+  {
+    slug: 'pulse',
+    name: 'Pulse',
+    tagline: 'An 8-track audiovisual step sequencer that runs entirely in the browser.',
+    summary:
+      'A browser-based drum machine: eight tracks by sixteen steps, synthesised voices with no audio files, per-step pitch, and a live visualizer driven by the same playback that makes the sound. Angular 22, zoneless, with Tone.js quarantined behind a single audio layer.',
+    year: '2026',
+    role: 'Design & build',
+    featured: true,
+    cover: 'projects/pulse.jpg',
+    stack: [
+      'Angular',
+      'TypeScript',
+      'Tone.js',
+      'Canvas 2D',
+      'Tailwind CSS',
+      'Vitest',
+      'Playwright',
+    ],
+    links: [
+      {
+        label: 'View source',
+        url: 'https://github.com/Adisabag5/visual-sequencer',
+        icon: 'github',
+      },
+      { label: 'Live demo', url: 'https://visual-sequencer.vercel.app/', icon: 'external-link' },
+    ],
+    highlights: [
+      'Tone.js imported in exactly one folder — everything else sees an interface',
+      'Audio scheduled on a lookahead clock, never setInterval or setTimeout',
+      'Signal stores own the pattern; components render and emit intent',
+      '113 unit tests across 18 files, plus Playwright end-to-end coverage',
+    ],
+    sections: [
+      {
+        heading: 'One layer is allowed to know about audio',
+        body: [
+          'The dependency rule is that everything flows downward — UI to state, state to audio, audio to core — and the strictest part of it is that Tone.js may be imported in exactly one folder. Every other layer talks to an AudioEngine interface with about eight methods on it: unlock, loadPattern, setBpm, audition, play, stop, getSpectrum and onStepTrigger.',
+          'That boundary is worth the discipline because a web-audio library is exactly the kind of dependency that leaks. Left alone it ends up imported in a component for one quick call, and then swapping it, testing without it, or rendering the app on a machine that has no AudioContext all become impossible at once.',
+        ],
+      },
+      {
+        heading: 'Timing is not a UI problem',
+        body: [
+          'Nothing schedules sound with setInterval or setTimeout. Both are subject to the same main-thread jitter that makes JavaScript animation stutter, and at 118 BPM a few milliseconds of drift per step is audible almost immediately as a groove that will not sit still.',
+          'Instead the engine schedules against the audio clock with a lookahead window, queuing events slightly ahead of when they must sound. The playhead the visitor sees is a consequence of that clock rather than a separate animation trying to stay in agreement with it.',
+        ],
+      },
+      {
+        heading: 'Stores own the truth, components own the pixels',
+        body: [
+          'Pattern, transport and selection each live in a signal store that exposes readonly signals and intent methods — toggleStep, setBpm — with no public mutable fields. Components never hold canonical state; they render what the stores say and emit what the visitor did.',
+          'Zoneless Angular makes that separation load-bearing rather than stylistic. With no change-detection net underneath, anything not expressed as a signal simply does not update, so the architecture is enforced by whether the app works at all.',
+        ],
+      },
+      {
+        heading: 'The visuals are a feature, not decoration',
+        body: [
+          'The visualizer is Canvas 2D driven by a single requestAnimationFrame loop that pauses when playback is idle. The spectrum bar reads the engine analyser directly and the particle field consumes the same StepTrigger events that fire the voices, so sound and picture cannot drift apart — they are two readings of one source.',
+          'Everything persists to localStorage on a debounce, with a schema version on the payload. That version field is the whole reason a stored pattern survives a future change to the data shape instead of being silently discarded on the next visit.',
         ],
       },
     ],
@@ -116,96 +181,14 @@ export const PROJECTS: readonly Project[] = [
       },
     ],
   },
+];
 
+export const UPCOMING: readonly UpcomingProject[] = [
   {
-    slug: 'realtime-delivery-tracking',
-    name: 'Realtime Delivery Tracking',
-    tagline: 'Live GPS tracking and dispatch for a last-mile delivery fleet.',
-    summary:
-      'Placeholder entry. A dispatch console showing live courier positions on a map, with route assignment, delivery state transitions and customer-facing tracking links. This one deliberately has no public live URL, to show how the layout handles a repo-only project.',
-    year: '2025',
-    role: 'Full-stack',
-    featured: true,
-    stack: ['Angular', 'RxJS', 'Node.js', 'Express', 'MySQL'],
-    links: [{ label: 'View source', url: 'https://github.com/adisabag', icon: 'github' }],
-    highlights: [
-      'Sub-second position updates over a socket channel',
-      'Optimistic state transitions with server reconciliation',
-      'Map rendering kept off the main thread',
-    ],
-    sections: [
-      {
-        heading: 'The problem',
-        body: [
-          'Placeholder copy. Describe the situation before the project existed — who was underserved, what was slow or manual, and what made it worth building.',
-          'Two or three paragraphs is the right weight here. The detail page is designed for genuine depth, not a README paste.',
-        ],
-      },
-      {
-        heading: 'Architecture',
-        body: [
-          'Placeholder copy. Describe how the pieces fit together and, more usefully, which alternatives were considered and rejected. The reasoning is the part worth reading.',
-        ],
-      },
-      {
-        heading: 'What was hard',
-        body: [
-          'Placeholder copy. The most valuable section on any case study. Name the thing that did not work the first time and what the fix taught you.',
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'design-system-component-library',
-    name: 'Design System & Component Library',
-    tagline: 'A themeable component library shared across four product teams.',
-    summary:
-      'Placeholder entry, carrying a deliberately long name and a heavy stack list so the card grid and the detail header can be checked against their worst case rather than their best.',
-    year: '2024',
-    role: 'Front-end architecture',
-    featured: true,
-    stack: ['Angular', 'TypeScript', 'SCSS', 'RxJS', 'Jenkins', 'Git', 'Postman'],
-    links: [
-      { label: 'View source', url: 'https://github.com/adisabag', icon: 'github' },
-      { label: 'Storybook', url: 'https://example.com', icon: 'external-link' },
-    ],
-    highlights: [
-      'Adopted by four teams without a migration freeze',
-      'Theming driven entirely by custom properties',
-      'Visual regression suite gating every release',
-    ],
-    sections: [
-      {
-        heading: 'Scope',
-        body: [
-          'Placeholder copy. What the library covers, and just as importantly what it deliberately does not.',
-        ],
-      },
-      {
-        heading: 'Adoption',
-        body: [
-          'Placeholder copy. Shipping a library is the easy half; getting teams to move onto it is the real work. Describe how that went.',
-        ],
-      },
-    ],
-  },
-  {
-    slug: 'open-source-cli-toolkit',
-    name: 'CLI Toolkit',
-    tagline: 'A small command-line tool for scaffolding typed API clients.',
-    summary:
-      'Placeholder entry with no cover image, so the monogram fallback panel can be seen in the grid alongside cards that do have artwork.',
-    year: '2023',
-    role: 'Maintainer',
-    featured: false,
-    stack: ['Node.js', 'TypeScript'],
-    links: [{ label: 'View source', url: 'https://github.com/adisabag', icon: 'github' }],
-    highlights: ['Zero runtime dependencies', 'Generates fully typed clients from an OpenAPI spec'],
-    sections: [
-      {
-        heading: 'Motivation',
-        body: ['Placeholder copy. Why this existed and what it replaced.'],
-      },
-    ],
+    name: 'Untitled project',
+    tagline: 'A placeholder until the real name and progress land.',
+    stage: 'In build',
+    progress: 45,
+    stack: ['Angular', 'TypeScript'],
   },
 ];

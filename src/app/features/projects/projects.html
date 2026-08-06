@@ -1,6 +1,4 @@
 <section class="projects">
-  <div class="projects-bg" aria-hidden="true"></div>
-
   <div class="projects-inner" appReveal>
     <header class="projects-head">
       <span class="ds-eyebrow">Projects</span>
@@ -16,5 +14,9 @@
         <app-project-card [project]="project" />
       }
     </div>
+
+    @if (upcoming().length) {
+      <app-coming-soon [projects]="upcoming()" />
+    }
   </div>
 </section>

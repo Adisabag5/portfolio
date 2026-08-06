@@ -5,6 +5,18 @@
   overflow-x: hidden;
 }
 
+.app-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(52% 42% at 50% -4%, var(--pool-lav) 0%, transparent 62%),
+    radial-gradient(40% 38% at 92% 16%, var(--pool-mint) 0%, transparent 60%),
+    radial-gradient(44% 40% at 4% 62%, var(--pool-blue) 0%, transparent 62%),
+    radial-gradient(38% 34% at 88% 88%, var(--glow-mint) 0%, transparent 60%), var(--bg);
+}
+
 main {
   flex: 1;
 }

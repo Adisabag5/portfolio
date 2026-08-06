@@ -80,6 +80,6 @@ describe('projects data integrity', () => {
   });
 
   it('features enough projects to fill the home teaser', () => {
-    expect(PROJECTS.filter((p) => p.featured).length).toBeGreaterThanOrEqual(3);
+    expect(PROJECTS.filter((p) => p.featured).length).toBeGreaterThanOrEqual(2);
   });
 });

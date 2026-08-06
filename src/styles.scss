@@ -129,14 +129,3 @@ body {
     transform: translateY(-14px) rotate(var(--rot, 0deg));
   }
 }
-
-@keyframes blobdrift {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-
-  50% {
-    transform: translate(24px, -20px) scale(1.08);
-  }
-}

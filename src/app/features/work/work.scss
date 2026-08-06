@@ -1,29 +1,7 @@
 .work {
   position: relative;
   overflow: hidden;
-  background: var(--bg-2);
   padding: var(--page-top) var(--space-6) var(--page-bottom);
-}
-
-.work-bg {
-  position: absolute;
-  inset: 0;
-  z-index: 0;
-  background:
-    radial-gradient(54% 44% at 12% 6%, var(--pool-lav-2) 0%, transparent 60%),
-    radial-gradient(48% 44% at 92% 18%, var(--pool-pink-2) 0%, transparent 58%), var(--bg-2);
-}
-
-.work-orb {
-  position: absolute;
-  bottom: -7%;
-  left: -3%;
-  width: 360px;
-  height: 360px;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--surface) 0%, transparent 70%);
-  opacity: 0.6;
-  z-index: 0;
 }
 
 .work-inner {

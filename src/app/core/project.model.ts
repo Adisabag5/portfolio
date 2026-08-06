@@ -9,6 +9,14 @@ export interface ProjectSection {
   readonly body: readonly string[];
 }
 
+export interface UpcomingProject {
+  readonly name: string;
+  readonly tagline: string;
+  readonly stage: string;
+  readonly progress: number;
+  readonly stack: readonly string[];
+}
+
 export interface Project {
   readonly slug: string;
   readonly name: string;
