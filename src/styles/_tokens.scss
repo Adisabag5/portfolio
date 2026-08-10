@@ -16,6 +16,7 @@
   --accent-text: #85c9a8;
   --accent-soft: #1e3a30;
   --grad-text: linear-gradient(100deg, #9fd9bd 0%, #86c9a9 52%, #b2dcac 100%);
+  --logo-mark: url('/as-monogram-dark.svg');
   --border: rgb(255 255 255 / 10%);
   --border-strong: rgb(255 255 255 / 18%);
   --glass-tile-bg: rgb(255 255 255 / 7%);
@@ -25,7 +26,6 @@
   --shadow-sm: 0 1px 2px rgb(0 0 0 / 40%);
   --shadow-md: 0 2px 6px rgb(0 0 0 / 35%), 0 18px 40px -20px rgb(0 0 0 / 65%);
   --shadow-glow: 0 10px 26px -10px rgb(45 92 76 / 65%);
-  --shadow-logo: 0 8px 18px -8px rgb(142 121 221 / 55%);
   --shadow-icon: drop-shadow(0 6px 9px rgb(0 0 0 / 45%));
   --pool-lav: #221c36;
   --pool-mint: #16271f;
@@ -59,16 +59,7 @@
   --grad: linear-gradient(100deg, #3d7a63 0%, #2f6250 52%, #274f42 100%);
   --grad-lav: linear-gradient(140deg, #c6b5f2 0%, #9a84e2 100%);
   --grad-text: linear-gradient(100deg, #2f6b55 0%, #2b5a49 52%, #35604a 100%);
-  --grad-logo: linear-gradient(
-    135deg,
-    #4ec3f0 0%,
-    #5b8def 18%,
-    #9a6ce6 36%,
-    #d269d6 52%,
-    #f56fa1 68%,
-    #fb9c5b 84%,
-    #f8d14e 100%
-  );
+  --logo-mark: url('/as-monogram.svg');
   --border: rgb(20 22 30 / 8%);
   --border-strong: rgb(20 22 30 / 13%);
   --radius: 18px;
@@ -82,7 +73,6 @@
   --shadow-sm: 0 1px 2px rgb(90 70 140 / 6%);
   --shadow-md: 0 2px 6px rgb(90 70 140 / 5%), 0 18px 40px -20px rgb(110 90 160 / 30%);
   --shadow-glow: 0 10px 26px -10px rgb(45 92 76 / 45%);
-  --shadow-logo: 0 8px 18px -8px rgb(142 121 221 / 70%);
   --shadow-icon: drop-shadow(0 6px 9px rgb(60 45 110 / 32%));
   --pool-lav: #ede7fb;
   --pool-mint: #e3f1ea;
