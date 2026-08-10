@@ -22,13 +22,21 @@
     <h3 class="card-name">{{ project().name }}</h3>
     <p class="card-tagline">{{ project().tagline }}</p>
 
-    <div class="card-stack">
-      @for (tech of visibleStack(); track tech) {
-        <span class="tag">{{ tech }}</span>
+    <ul class="card-stack">
+      @for (tech of visibleStack(); track tech.label) {
+        <li class="stack-chip" [class.is-text]="!tech.logo" [title]="tech.label">
+          @if (tech.logo; as logo) {
+            <img class="stack-icon" [src]="logo" [alt]="tech.label" width="18" height="18" />
+          } @else {
+            <span>{{ tech.label }}</span>
+          }
+        </li>
       }
       @if (hiddenStackCount() > 0) {
-        <span class="tag tag-more">+{{ hiddenStackCount() }}</span>
+        <li class="stack-chip is-text is-more" [title]="hiddenStackCount() + ' more'">
+          <span>+{{ hiddenStackCount() }}</span>
+        </li>
       }
-    </div>
+    </ul>
   </div>
 </a>

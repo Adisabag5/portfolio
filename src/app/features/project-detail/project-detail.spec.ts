@@ -26,14 +26,15 @@ describe('ProjectDetail', () => {
   });
 
   it('pairs stack entries with a logo only where one exists', async () => {
-    const el = await render('portfolio');
+    const el = await render('pulse');
     const items = [...el.querySelectorAll('.stack-item')];
 
     const angular = items.find((item) => item.textContent?.includes('Angular'));
-    const vitest = items.find((item) => item.textContent?.includes('Vitest'));
+    const canvas = items.find((item) => item.textContent?.includes('Canvas 2D'));
 
     expect(angular?.querySelector('.stack-logo')?.getAttribute('src')).toBe('logos/angular.svg');
-    expect(vitest?.querySelector('.stack-logo')).toBeNull();
+    expect(canvas).toBeTruthy();
+    expect(canvas?.querySelector('.stack-logo')).toBeNull();
   });
 
   it('renders outbound links', async () => {

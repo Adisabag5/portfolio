@@ -10,7 +10,7 @@ export const PROJECTS: readonly Project[] = [
     year: '2026',
     role: 'Design & build',
     featured: true,
-    cover: 'projects/portfolio.png',
+    cover: 'projects/portfolio.jpg',
     stack: ['Angular', 'TypeScript', 'SCSS', 'Vitest'],
     links: [
       { label: 'View source', url: 'https://github.com/adisabag', icon: 'github' },

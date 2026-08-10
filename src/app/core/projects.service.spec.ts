@@ -40,7 +40,14 @@ describe('ProjectsService', () => {
     expect(service.logoFor('Angular')).toBe('logos/angular.svg');
     expect(service.logoFor('node.js')).toBe('logos/nodejs.svg');
     expect(service.logoFor('SCSS')).toBe('logos/sass.svg');
-    expect(service.logoFor('Vitest')).toBeUndefined();
+    expect(service.logoFor('tanstack query')).toBe('logos/tanstack-query.svg');
+    expect(service.logoFor('Tailwind CSS')).toBe('logos/tailwind.svg');
+  });
+
+  it('returns nothing for a technology that has no mark of its own', () => {
+    expect(service.logoFor('Canvas 2D')).toBeUndefined();
+    expect(service.logoFor('Zustand')).toBeUndefined();
+    expect(service.logoFor('Tone.js')).toBeUndefined();
   });
 
   it('keeps every slug unique so routes cannot collide', () => {

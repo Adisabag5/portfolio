@@ -36,15 +36,20 @@ export class About {
 
   protected readonly tools: readonly Tool[] = [
     { name: 'Angular', src: 'logos/angular.svg' },
+    { name: 'React', src: 'logos/react.svg' },
     { name: 'TypeScript', src: 'logos/typescript.svg' },
     { name: 'RxJS', src: 'logos/rxjs.svg' },
     { name: 'Sass', src: 'logos/sass.svg' },
     { name: 'Node.js', src: 'logos/nodejs.svg' },
+    { name: 'NestJS', src: 'logos/nestjs.svg' },
     { name: 'Express', src: 'logos/express.svg' },
     { name: 'MySQL', src: 'logos/mysql.svg' },
+    { name: 'PostgreSQL', src: 'logos/postgresql.svg' },
+    { name: 'Docker', src: 'logos/docker.svg' },
+    { name: 'AWS', src: 'logos/aws.svg' },
     { name: 'Git', src: 'logos/git.svg' },
     { name: 'Jenkins', src: 'logos/jenkins.svg' },
-    { name: 'AWS', src: 'logos/aws.svg' },
+    { name: 'Playwright', src: 'logos/playwright.svg' },
     { name: 'Postman', src: 'logos/postman.svg' },
     { name: 'Linux', src: 'logos/linux.svg' },
   ];

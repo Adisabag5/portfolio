@@ -41,16 +41,38 @@ describe('ProjectCard', () => {
   });
 
   it('caps the visible stack and counts the overflow', async () => {
-    const el = await render(base);
+    const el = await render({
+      ...base,
+      stack: ['Angular', 'TypeScript', 'SCSS', 'RxJS', 'Node.js', 'MySQL', 'Git', 'AWS'],
+    });
 
-    expect(el.querySelectorAll('.card-stack .tag:not(.tag-more)').length).toBe(4);
-    expect(el.querySelector('.tag-more')?.textContent).toContain('+2');
+    expect(el.querySelectorAll('.stack-chip:not(.is-more)').length).toBe(6);
+    expect(el.querySelector('.is-more')?.textContent).toContain('+2');
   });
 
   it('shows no overflow chip when the stack fits', async () => {
     const el = await render({ ...base, stack: ['Angular'] });
 
-    expect(el.querySelector('.tag-more')).toBeNull();
+    expect(el.querySelector('.is-more')).toBeNull();
+  });
+
+  it('shows a named icon for a mapped technology', async () => {
+    const el = await render({ ...base, stack: ['Angular'] });
+    const chip = el.querySelector('.stack-chip')!;
+    const icon = chip.querySelector('.stack-icon')!;
+
+    expect(icon.getAttribute('src')).toBe('logos/angular.svg');
+    expect(icon.getAttribute('alt')).toBe('Angular');
+    expect(chip.getAttribute('title')).toBe('Angular');
+  });
+
+  it('falls back to a text chip when a technology has no mark', async () => {
+    const el = await render({ ...base, stack: ['Canvas 2D'] });
+    const chip = el.querySelector('.stack-chip')!;
+
+    expect(chip.querySelector('.stack-icon')).toBeNull();
+    expect(chip.classList.contains('is-text')).toBe(true);
+    expect(chip.textContent?.trim()).toBe('Canvas 2D');
   });
 
   it('falls back to a monogram when there is no cover', async () => {
