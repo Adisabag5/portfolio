@@ -24,10 +24,19 @@ describe('ComingSoon', () => {
     expect(el.querySelectorAll('.upcoming-card').length).toBe(1);
     expect(el.querySelector('.upcoming-name')?.textContent).toBe('Something New');
     expect(el.querySelector('.upcoming-stage')?.textContent?.trim()).toBe('In build');
-    expect(Array.from(el.querySelectorAll('.tag')).map((t) => t.textContent?.trim())).toEqual([
-      'Angular',
-      'TypeScript',
-    ]);
+    expect(
+      Array.from(el.querySelectorAll('.stack-icon')).map((i) => i.getAttribute('alt')),
+    ).toEqual(['Angular', 'TypeScript']);
+  });
+
+  it('falls back to a text chip for a technology with no mark', async () => {
+    const el = await render([{ ...ITEM, stack: ['Angular', 'Canvas 2D'] }]);
+    const chips = Array.from(el.querySelectorAll('.stack-chip'));
+
+    expect(chips.length).toBe(2);
+    expect(chips[0].querySelector('.stack-icon')?.getAttribute('alt')).toBe('Angular');
+    expect(chips[1].querySelector('.stack-icon')).toBeNull();
+    expect(chips[1].textContent?.trim()).toBe('Canvas 2D');
   });
 
   it('exposes the progress bar to assistive tech and sizes the fill to match', async () => {

@@ -86,8 +86,38 @@
 .upcoming-stack {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 8px;
   margin-top: var(--space-4);
+  list-style: none;
+}
+
+.stack-chip {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: var(--logo-chip-bg);
+  border: 1px solid var(--border);
+}
+
+.stack-icon {
+  display: block;
+  width: 18px;
+  height: 18px;
+  object-fit: contain;
+}
+
+.stack-chip.is-text {
+  width: auto;
+  padding: 0 10px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-3);
+  background: var(--bg-2);
+  border-radius: var(--radius-pill);
 }
 
 @media (width <= 560px) {

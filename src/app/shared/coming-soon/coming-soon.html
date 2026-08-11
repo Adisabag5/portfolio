@@ -27,11 +27,17 @@
         </div>
 
         @if (item.stack.length) {
-          <div class="upcoming-stack">
-            @for (tech of item.stack; track tech) {
-              <span class="tag">{{ tech }}</span>
+          <ul class="upcoming-stack">
+            @for (tech of item.stack; track tech.label) {
+              <li class="stack-chip" [class.is-text]="!tech.logo" [title]="tech.label">
+                @if (tech.logo; as logo) {
+                  <img class="stack-icon" [src]="logo" [alt]="tech.label" width="18" height="18" />
+                } @else {
+                  <span>{{ tech.label }}</span>
+                }
+              </li>
             }
-          </div>
+          </ul>
         }
       </li>
     }
